@@ -119,6 +119,13 @@ dl{margin:0;display:grid;grid-template-columns:fit-content(48%) minmax(0,1fr);ga
 .read{display:flex;align-items:flex-end;gap:12px;margin-bottom:12px}.read p{margin:0}
 #c-say p{font-size:15px;line-height:22px;margin:0 0 8px}#c-say{min-height:52px}
 .curva{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;margin-bottom:16px}.curva svg{width:100%;height:220px;display:block}
+/* calculadora */
+.cols.tres{grid-template-columns:repeat(3,minmax(0,1fr))}.cols>.check{align-self:end}
+.cols.tres+label{margin:16px 0 12px}.wid .scroll+small{display:block;margin-top:12px}
+.nota{margin:12px 0}.etq{margin:0 0 16px}.etq legend{margin-bottom:8px}.etq>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.wid details{margin-top:16px;font-size:15px}.wid details .cols{margin-top:12px}
+.res{margin:24px 0 16px;padding-top:24px;border-top:1px solid var(--line)}.dosis{font-size:20px;line-height:28px;margin:8px 0 0}.res dl{grid-template-columns:minmax(0,1fr) auto}.res dl+p,.ppm+p{margin-top:16px}
+.ppm .bar{grid-template-columns:80px minmax(0,1fr) 128px}
 /* laboratorio */
 .labs{padding-top:24px}.labs:last-child{padding-bottom:80px}
 .mis{padding-block:20px;border-bottom:1px solid var(--line)}.mis .in{display:grid;grid-template-columns:272px minmax(0,1fr);gap:16px 32px;align-items:start}
@@ -158,8 +165,9 @@ h1{font-size:32px;line-height:36px}.hero h1{font-size:40px}.hero p{margin:16px 0
 .grp{grid-template-columns:minmax(0,1fr)}.grp .trio{grid-column:1}.time .go,.time .seg{flex:1 1 100%}.quiet{margin:0}
 .taller .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.charts.in{margin-inline:16px}.charts .main{grid-row:auto}.charts .main svg{flex:none;height:220px}
 .pn .btn{flex:1 1 100%}
+.cols.tres{grid-template-columns:minmax(0,1fr)}.etq>div{grid-template-columns:repeat(3,minmax(0,1fr))}
 .stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0 2px 120px;text-align:start}.stack td::before{content:attr(data-l);float:left;width:112px;margin-left:-120px;color:var(--mut)}}
-@media(max-width:520px){.top .brand{min-width:44px}.brand span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.brand svg{width:24px;height:24px}.top nav a{padding-inline:12px;font-size:15px}}
+@media(max-width:520px){.top .brand{min-width:44px}.brand span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.brand svg{width:24px;height:24px}.top{padding-inline:12px}.top nav{overflow-x:auto;scrollbar-width:none}.top nav a{flex:none;padding-inline:6px;font-size:14px}}
 /* burbujas y agua se mueven solo cuando la bomba funciona */
 @media(prefers-reduced-motion:no-preference){.bub{animation:b 1.6s infinite linear}.flow{animation:f .7s infinite linear}@keyframes f{to{stroke-dashoffset:-16}}@keyframes b{to{transform:translateY(-46px);opacity:0}}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -2,7 +2,7 @@
 import '../style.css';
 import { ruta, leccion, laboratorio } from '../rutas.js';
 const { titulo, seccion } = Astro.props;
-const nav = [['lecciones', 'Lecciones', ruta('lecciones/')], ['laboratorio', 'Laboratorio', laboratorio()], ['circuito', 'Circuito', leccion('circuito')]];
+const nav = [['lecciones', 'Lecciones', ruta('lecciones/')], ['laboratorio', 'Laboratorio', laboratorio()], ['calculadora', 'Calculadora', ruta('calculadora/')], ['circuito', 'Circuito', leccion('circuito')]];
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -10,7 +10,7 @@ const nav = [['lecciones', 'Lecciones', ruta('lecciones/')], ['laboratorio', 'La
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{titulo ? `${titulo} · Hidroponía desde cero` : 'Hidroponía desde cero'}</title>
-<meta name="claude:search" content="Curso interactivo en español para aprender hidroponía desde cero: doce lecciones con cuestionarios sobre nutrientes, pH, EC, alcalinidad, luz, diagnóstico y circuitos con bomba. Incluye un laboratorio virtual donde se cuida un tanque simulado, se dosifica ácido y fertilizante, se avanza el tiempo y se superan misiones. También: simulador hidropónico, playground, tutorial.">
+<meta name="claude:search" content="Curso interactivo en español para aprender hidroponía desde cero: quince lecciones con cuestionarios sobre nutrientes, etiquetas y recetas, pH, EC, alcalinidad, luz, diagnóstico y circuitos con bomba. Incluye un laboratorio virtual donde se cuida un tanque simulado, se dosifica ácido y fertilizante, se avanza el tiempo y se superan misiones. Con calculadora de fertilizante por cultivo. También: simulador hidropónico, playground, tutorial.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 13C4 13 4 5 4 3c6 0 8 4 8 10Zm0 0c0-5 2-8 8-8 0 5-2 8-8 8Z' fill='%231f7a45'/%3E%3Cpath d='M2 17h20v4H2z' fill='%233d93ab'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">

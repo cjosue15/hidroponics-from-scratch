@@ -17,6 +17,8 @@ Curso interactivo con laboratorio virtual. Páginas estáticas con Astro, leccio
 | `src/components/Laboratorio.svelte` | Laboratorio |
 | `src/pages/` | Rutas del sitio |
 | `src/progreso.svelte.js` | Progreso guardado en el navegador |
+| `src/nutricion.js` | Recetas, sales y cuentas de fertilizante, sin DOM |
+| `src/components/Calculadora.svelte` | Calculadora de nutrientes |
 | `src/sim.js` | Motor de simulación, sin DOM. Se puede usar desde Node |
 | `src/misiones.js` | Misiones: situación inicial, objetivo y pista |
 | `src/circuito.js` | Hidráulica del circuito con bomba, sin DOM |
