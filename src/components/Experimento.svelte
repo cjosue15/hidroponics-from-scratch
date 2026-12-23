@@ -11,9 +11,10 @@
   import diag from './experimentos/Diagnostico.svelte';
   import plagas from './experimentos/Plagas.svelte';
   import control from './experimentos/Control.svelte';
+  import semillero from './experimentos/Semillero.svelte';
   import montaje from './experimentos/Montaje.svelte';
   import circuito from './experimentos/Circuito.svelte';
-  const todos = { sistemas, nutrientes, ph, ec, agua, etiqueta, recetas, bloqueos, luz, diag, plagas, control, montaje, circuito };
+  const todos = { sistemas, nutrientes, ph, ec, agua, etiqueta, recetas, bloqueos, luz, diag, plagas, control, semillero, montaje, circuito };
   let { nombre } = $props();
   const Uno = $derived(todos[nombre]);
 </script>

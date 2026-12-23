@@ -90,7 +90,7 @@ function plant(crop, x, y, size, k, H = 120) {
   return o + leaf(x, y - h, 0, 10 + 18 * size, 5 + 6 * size, k.young, borde(n, n), k.vein);
 }
 
-// Maceta de rejilla colgada de la bandeja
+// Canastilla colgada de la bandeja
 const pot = (x, y, z = 1) => `<path d="M${r1(x - 18 * z)} ${y}h${r1(36 * z)}l${r1(-5 * z)} ${r1(26 * z)}h${r1(-26 * z)}z" fill="var(--pot)"/><path d="M${r1(x - 7 * z)} ${r1(y + 10 * z)}l${r1(1 * z)} ${r1(11 * z)}M${r1(x)} ${r1(y + 10 * z)}v${r1(11 * z)}M${r1(x + 7 * z)} ${r1(y + 10 * z)}l${r1(-1 * z)} ${r1(11 * z)}" stroke="var(--air)" stroke-opacity=".45" stroke-width="${r1(1.6 * z)}"/>`;
 const bubble = (x, y, r, i) => `<circle class="bub" style="animation-delay:-${(i * .37 % 1.6).toFixed(2)}s" cx="${x}" cy="${y}" r="${r}"/>`;
 

@@ -1,0 +1,158 @@
+---
+orden: 15
+titulo: "Del semillero al sistema"
+resumen: "Germina la semilla en una esponja, espera a que la raíz esté lista y pásala al tubo sin que se quede sin agua."
+minutos: 17
+experimento: semillero
+preguntas:
+  - pregunta: "Hace 32 °C en tu cuarto y la lechuga lleva seis días sin brotar. ¿Qué es lo más probable?"
+    opciones:
+      - "Le falta fertilizante"
+      - "El calor la ha frenado"
+      - "Está demasiado cerca de la superficie"
+    correcta: 1
+    porque: "La lechuga germina mal por encima de 25 a 30 °C. Siembra de nuevo en el lugar más fresco que tengas."
+  - pregunta: "La plántula tiene tres hojas verdaderas, pero la raíz no asoma bajo la canastilla. ¿La pasas al tubo?"
+    opciones:
+      - "Sí, las hojas mandan"
+      - "No, espero a que asome la raíz"
+      - "Sí, y subo la EC"
+    correcta: 1
+    porque: "En el tubo el agua corre por el fondo. Si la raíz no la alcanza, la planta se seca con la bomba en marcha."
+  - pregunta: "¿Qué haces con la esponja al trasplantar la lechuga?"
+    opciones:
+      - "La quito y lavo la raíz"
+      - "La corto por la mitad"
+      - "La paso entera, con la planta"
+    correcta: 2
+    porque: "La raíz ya creció dentro. Sacarla la rompe justo cuando más la necesita."
+  - pregunta: "Dos semanas después, la raíz tapiza el fondo del tubo. ¿Qué haces con el nivel que subiste el primer día?"
+    opciones:
+      - "Lo bajo, para que la raíz de arriba respire"
+      - "Lo subo más, porque bebe más"
+      - "Lo dejo igual hasta la cosecha"
+    correcta: 0
+    porque: "Subir el nivel es una ayuda para los primeros días. Después sobra agua y falta oxígeno."
+---
+import Germinacion from '../../components/Germinacion.svelte';
+import { leccion } from '../../rutas.js';
+
+### Lo que necesitas
+
+- **Esponjas de siembra** de espuma, lana de roca o fibra de coco, de unos 2.5 cm.
+- **Canastillas** de 5 cm: vasitos con ranuras por donde sale la raíz.
+- Una **bandeja con tapa transparente** para germinar.
+- Un **recipiente opaco con tapa agujereada**, donde cuelguen las canastillas mientras crece la raíz. Aquí lo llamamos **bandeja de espera**.
+- Luz desde el primer brote.
+
+### La germinación, día a día
+
+Empieza cuando la semilla se moja y termina cuando la planta sale a la superficie. **Brotar** y **asomar** no son lo mismo: primero brota la raíz, dentro de la esponja, y después asoma el tallo.
+
+<Germinacion client:load />
+
+Necesita tres cosas a la vez:
+
+- **Agua:** esponja húmeda todo el tiempo. Si se seca después de brotar, la planta muere.
+- **Aire:** una esponja que chorrea no tiene.
+- **Temperatura:** la de la esponja, no la del cuarto. Junto a una ventana al sol puede ser mucho más alta.
+
+El fertilizante no ayuda: la semilla trae su propia comida.
+
+<Aviso>**La lechuga no germina bien con calor.** Por encima de 25 a 30 °C, según la variedad, puede quedarse parada aunque la semilla esté sana. En verano o en un invernadero, siémbrala en el cuarto más fresco y llévala después.</Aviso>
+
+### ¿Tus semillas siguen vivas?
+
+Si el sobre lleva tiempo abierto, haz una prueba antes de sembrar:
+
+1. Humedece papel de cocina, sin que gotee.
+2. Reparte **10 semillas** y dobla el papel encima.
+3. Guárdalo en una bolsa cerrada, con el nombre y la fecha, a la temperatura de su cultivo.
+4. Ábrelo cada dos o tres días y cuenta las que han brotado. Suele bastar con 7 a 10 días.
+
+| Brotan de 10 | Qué haces |
+| --- | --- |
+| 10 | Siembra normal |
+| De 7 a 9 | Siembra algunas de más |
+| 6 | Siembra casi el doble, o compra otras |
+| 5 o menos | Compra semillas nuevas |
+
+Puedes aprovechar las que broten. Pásalas a la esponja cuando la raíz mida pocos milímetros, con la raíz hacia abajo. Sujétalas por la cáscara, nunca por la raíz.
+
+**Si la semilla viene tratada,** como el pepino King, usa guantes, tira el papel después y no uses recipientes de cocina.
+
+### Siembra en esponja
+
+1. **Remoja** las esponjas en agua sola hasta que no suelten burbujas. Si son de lana de roca, usa agua con pH 5.5.
+2. **Escurre** el exceso. Deben quedar húmedas, no chorreando: sin aire, la semilla se ahoga.
+3. **Siembra** una o dos semillas por esponja. Haz unas cuantas de más.
+4. **Tapa** la bandeja para que no se sequen y ponla en un lugar templado.
+5. **Destapa y da luz** en cuanto asome el primer brote.
+6. **Deja una sola planta** por esponja. Corta la débil con tijeras; si tiras de ella, arrancas las dos.
+7. **Empieza con solución suave** al salir la primera hoja verdadera. La esponja no alimenta.
+
+Las dos primeras hojitas, redondas, son los **cotiledones**. Las **hojas verdaderas** salen después y ya se parecen a las de la planta adulta.
+
+### Qué cambia en cada cultivo
+
+| | Lechuga | Tomate cherry | Pepino |
+| --- | --- | --- | --- |
+| Profundidad | En la superficie: necesita algo de luz | 1 cm | 1 a 2 cm |
+| Temperatura | 18 a 22 °C | 24 a 27 °C | 24 a 29 °C |
+| Asoma | 2 a 4 días | 5 a 10 días | 3 a 4 días |
+| EC de plántula | 0.6 a 0.8 | Alrededor de 0.7 | Alrededor de 1 |
+| Lista para pasar | 2 o 3 hojas verdaderas, a las 2 o 3 semanas | 10 a 15 cm de alto, a las 3 o 4 semanas | 3 o 4 hojas verdaderas, a las 2 o 3 semanas |
+| Adónde va | Tubo NFT o balde con solución | Balde con sustrato | Balde con sustrato |
+
+El cherry y el pepino pronto necesitan más sitio. Pasa su esponja entera a un vaso con agujeros y perlita o fibra de coco, de 8 a 10 cm, hasta el trasplante. **No los pongas en el tubo de 3 pulgadas:** su raíz es demasiado grande para ese espacio.
+
+### La bandeja de espera
+
+Es el paso que más plantas salva, y es propuesta del curso.
+
+En un tubo de 3 pulgadas, la canastilla queda a unos **2.5 cm del fondo**, y por ahí solo corre una lámina fina de agua. Una raíz corta se queda colgando en el aire.
+
+1. Mete cada esponja en su canastilla cuando tenga la primera o segunda hoja verdadera.
+2. Cuélgalas en la bandeja de espera, con la solución suave tocando apenas la base.
+3. Baja un poco el nivel según crezca la raíz, sin que deje de tocar el agua.
+4. Remueve o cambia la solución cada pocos días, o usa un aireador pequeño.
+5. Pásalas al tubo cuando la raíz asome **de 2 a 3 cm**.
+
+### El trasplante al tubo
+
+Hazlo al atardecer o con la luz baja, para que la planta pierda menos agua.
+
+1. **Prepara el circuito.** Que lleve una hora circulando, con el pH corregido y una EC de 0.8 a 1.
+2. **Levanta la canastilla entera.** No tires del tallo ni limpies la raíz.
+3. **Guía la raíz** por el agujero con los dedos mojados, sin doblarla.
+4. **Comprueba que toca el agua,** una por una. Mira por el agujero vecino o levanta la canastilla: la punta debe salir mojada.
+5. **Si no llega, sube el nivel** en vez de forzar la raíz. Una reducción en la salida del tubo retiene cerca de 1 cm de agua.
+6. **Tapa el hueco** alrededor del tallo para que no entre luz.
+7. **Vuelve a mirar** a las pocas horas y a la mañana siguiente.
+8. **Baja el nivel** cuando la raíz cubra el fondo, y sube la EC a 1.2 o más durante la primera semana.
+
+<Aviso>**Los primeros días no hay reserva.** Con la raíz corta, una bomba parada o un tubo desnivelado se nota en horas. No trasplantes justo antes de salir de viaje.</Aviso>
+
+### Si usas otra forma de sujetar la planta
+
+- **Esponja sola:** encajada en un agujero de su medida, sin canastilla. Es más barata, pero se mueve y puede caer dentro.
+- **Balde con solución:** la canastilla cuelga de la tapa y el agua toca su base el primer día. Luego baja sola. Es el montaje de <a href={leccion('montaje')}>Monta tu primer cultivo real</a>.
+- **Almácigo:** muchas semillas juntas en una bandeja con arena fina, limpia y húmeda. Conviene si siembras mucho o no encuentras esponjas. Saca la plántula con cuidado, enjuaga la arena en agua, abraza el cuello con una tira de esponja y ponla en la canastilla. Aquí sí se toca la raíz, así que cuenta con perder alguna.
+
+### Qué suele fallar
+
+| Lo que ves | Qué pasó | Qué haces |
+| --- | --- | --- |
+| No sale nada | Semilla vieja, frío, demasiado calor, o esponja seca o encharcada | Espera 7 días en lechuga y pepino, o 14 en cherry. Después, corrige la causa y siembra otra vez |
+| Tallo largo y fino | Poca luz | Resiembra con la lámpara más cerca |
+| Cuello marrón y planta caída | Hongos, con exceso de agua o plantas apretadas | Tírala con su esponja y riega menos |
+| Capa verde en la esponja | Algas: luz sobre algo mojado | Tapa la superficie; no impide trasplantar |
+| Mustia tras el trasplante | La raíz no toca el agua | Sube el nivel hoy mismo |
+
+Los días de espera son propuesta del curso.
+
+### El calendario para tu lechuga
+
+Siembra **unas tres semanas antes** de tener el circuito listo, no el mismo día. Así pruebas fugas, caudal y corte de luz mientras crece la raíz.
+
+Si quieres cosechar cada semana, siembra unas pocas cada semana. Para montar los tubos, sigue con <a href={leccion('circuito')}>Construye un circuito con bomba</a>.
