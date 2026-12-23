@@ -69,12 +69,18 @@ casos:
     opciones: ["El tanque se quedó sin nutrientes", "El pH bloquea el hierro", "Hace demasiado frío"]
     correcta: 0
     porque: "La EC está muy por debajo de 1.2. Falta nitrógeno, y la planta lo saca de sus hojas viejas."
+  - texto: "Hojas nuevas arrugadas y pegajosas, con pieles blancas diminutas entre los pliegues. EC 1.4, pH 5.8, puntas sanas."
+    opciones: ["Falta de calcio", "Exceso de sales", "Pulgón"]
+    correcta: 2
+    porque: "Las pieles vacías y la melaza son su rastro. Quítalos con un chorro de agua, sin que caiga al tanque, y revisa a los dos días."
 fuentes:
+  - { titulo: "UC IPM: pulgones", url: "https://ipm.ucanr.edu/PMG/PESTNOTES/pn7404.html", dato: "Señales y control con agua" }
   - { titulo: "Cornell: manual de lechuga hidropónica", url: "https://cea.cals.cornell.edu/files/2019/06/Cornell-CEA-Lettuce-Handbook-.pdf", dato: "Calendario de 35 días, separación, EC y aire" }
   - { titulo: "University of Kentucky: lechuga hidropónica", url: "https://ccd.uky.edu/sites/default/files/2026-02/ccd-cp-63_hydrolettuce-updated_accessible.pdf", dato: "Temperatura, luz, pH, trasplante y espigado" }
   - { titulo: "University of Florida: lechuga en sistemas pequeños", url: "https://ask.ifas.ufl.edu/publication/HS1422", dato: "Sistemas caseros, EC y duración" }
   - { titulo: "Penn State: recetas de solución nutritiva", url: "https://extension.psu.edu/hydroponics-systems-nutrient-solution-programs-and-recipes", dato: "Receta de hojas" }
 ---
+import { leccion } from '../../rutas.js';
 
 ### Qué variedad elegir
 
@@ -86,7 +92,7 @@ Si tu casa es calurosa, busca en el sobre que resista el espigado y la quemadura
 
 ### Qué sistema usar
 
-Cualquiera sirve. Para empezar, un **cubo de 20 L con cuatro lechugas**, en Kratky o con aireador. Es el montaje de la lección 14.
+Cualquiera sirve. Para empezar, un **cubo de 20 L con cuatro lechugas**, en Kratky o con aireador. Es el de <a href={leccion('montaje')}>Monta tu primer cultivo real</a>.
 
 ### Qué fertilizante lleva
 
@@ -102,6 +108,10 @@ Son sus dos problemas típicos, y ninguno se arregla con fertilizante:
 
 - **Espigado:** con calor prolongado alarga el centro y amarga. Más fresco y a tiempo.
 - **Puntas quemadas:** crece más rápido de lo que el calcio llega a las hojas nuevas. Mueve el aire, baja la luz o cosecha antes.
+
+### Qué plagas vigilar
+
+Sobre todo **pulgón** en los pliegues, **mosquito del sustrato** en los cubos húmedos y **pudrición de raíz** con agua caliente. En <a href={leccion('plagas')}>¿Plaga, enfermedad o carencia?</a> están sus señales y qué hacer primero.
 
 ### Por qué los días no coinciden
 

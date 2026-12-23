@@ -79,7 +79,12 @@ casos:
     opciones: ["El riego pasó de seco a empapado", "Falta magnesio", "El pH está bajo"]
     correcta: 0
     porque: "El fruto se hincha más rápido de lo que cede la piel. Riega poco y seguido, y recoge los que ya estén maduros."
+  - texto: "Al mover la planta sale una nube de insectos blancos. Hojas pegajosas con una capa negra que se quita con el dedo. EC 1.6, pH 6.2."
+    opciones: ["Mosca blanca", "Oídio", "Falta de potasio"]
+    correcta: 0
+    porque: "Deja melaza, y sobre ella crece un moho negro. Quita las hojas más cargadas y sigue el número con trampas amarillas."
 fuentes:
+  - { titulo: "UC IPM: mosca blanca", url: "https://ipm.ucanr.edu/home-and-landscape/whiteflies/", dato: "Señales, trampas y primeras medidas" }
   - { titulo: "University of Florida: producción de tomate de invernadero", url: "https://ask.ifas.ufl.edu/publication/CV266", dato: "Siembra, temperatura, vibración, poda y agua" }
   - { titulo: "University of Florida: solución nutritiva para tomate", url: "https://ask.ifas.ufl.edu/publication/CV216", dato: "Receta por etapas" }
   - { titulo: "University of Arizona: nutrición en invernadero", url: "https://www.ceac.arizona.edu/sites/default/files/Ch10.pdf", dato: "Receta alta" }
@@ -87,6 +92,7 @@ fuentes:
   - { titulo: "Cornell: cherry en túnel alto", url: "https://rvpadmin.cce.cornell.edu/uploads/doc_678.pdf", dato: "Uno o dos tallos" }
   - { titulo: "University of Arizona: flor y fruto del tomate", url: "https://be.arizona.edu/sites/default/files/2026-01/Module-7-Tomato-Flowers-and-Fruit-Workshop-2026.pdf", dato: "Frutos por racimo" }
 ---
+import { leccion } from '../../rutas.js';
 
 ### Mira el sobre antes de sembrar
 
@@ -111,6 +117,10 @@ Evita que la raíz quede inundada. Bastan unas horas para dañarla.
 | Receta alta (Arizona) | 200 | 50 | 360 | 185 | 45 | 2.2 |
 
 Otras guías dan para el tomate una EC de 2 a 4. Estas recetas de Florida son más suaves porque allí hace calor y la planta bebe mucho. Empieza por ellas y sube solo si la planta va bien.
+
+### Qué plagas vigilar
+
+Sobre todo **mosca blanca**, **araña roja** si hace calor seco y **trips**. La mosca blanca y los trips pueden contagiar virus sin cura, así que conviene verlos pronto. En <a href={leccion('plagas')}>¿Plaga, enfermedad o carencia?</a> están sus señales y qué hacer primero.
 
 ### Haz vibrar las flores
 
