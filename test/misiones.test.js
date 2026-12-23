@@ -15,3 +15,13 @@ test('ec alta', () => { const s = get('ec-alta'); S.drain(s, 0.25); S.addWater(s
 test('bomba rota', () => { const s = get('bomba-rota'); s.pump = true; s.temp = 20; assert.ok(play(s, 12, care)); });
 test('vacaciones', () => { const s = get('vacaciones'); fixPH(s); Object.assign(s.auto, { on: true, ml: 2, band: 0.2, every: 2 }); assert.ok(play(s, 13)); });
 test('cosecha', () => assert.ok(play(get('cosecha'), 40, care)));
+test('la EC miente', () => { const s = get('falta-nitrogeno'); S.addSalt(s, 'nitratoCa', 10); assert.ok(play(s, 12, fixPH)); });
+test('falta calcio', () => { const s = get('falta-calcio'); S.addSalt(s, 'nitratoCa', 8); assert.ok(play(s, 12, fixPH)); });
+test('exceso de potasio', () => {
+  const s = get('exceso-potasio'); for (let i = 0; i < 3; i++) S.drain(s, .25); S.addWater(s, 99); while (S.ec(s) < 2) S.addNutrient(s, 1);
+  assert.ok(play(s, 12, fixPH));
+  const mal = get('exceso-potasio'); S.addSalt(mal, 'sulfatoMg', 20); assert.ok(!play(mal, 12, fixPH), 'añadir magnesio no debe bastar');
+});
+test('en las misiones de carencia el síntoma se ve desde el inicio', () => {
+  for (const [id, d] of [['falta-nitrogeno', 'def-N'], ['falta-calcio', 'def-Ca'], ['exceso-potasio', 'def-Mg']]) assert.deepEqual(S.diagnose(get(id)).map(x => x.id).filter(x => x !== 'lightLow'), [d]);
+});

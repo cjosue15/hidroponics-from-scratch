@@ -10,7 +10,8 @@ const leaf = (x, y, a, l, w, fill, edge, vein) => `<g transform="translate(${r1(
 const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
 
 // Hoja de lechuga: nervio curvo y borde rizado. bend dobla la punta hacia fuera.
-function ruffle(x, y, deg, len, w, bend, fill, k, seed) {
+function ruffle(x, y, deg, len, w, bend, fill, k, seed, edad) {
+  const edge = k.edge || (k.borde === edad ? '#96582a' : '');
   const a = (deg - 90) * Math.PI / 180, small = len < 34, N = small ? 6 : 13;
   const mid = t => { const b = a + bend * t; return [x + Math.cos(b) * len * t, y + Math.sin(b) * len * t, b + bend * t]; };
   const side = d => Array.from({ length: N }, (_, i) => {
@@ -22,13 +23,13 @@ function ruffle(x, y, deg, len, w, bend, fill, k, seed) {
   const pts = [[x, y], ...side(1), ...side(-1).reverse()], n = pts.length;
   const m = (p, q) => `${r1((p[0] + q[0]) / 2)} ${r1((p[1] + q[1]) / 2)}`;
   const d = 'M' + m(pts[n - 1], pts[0]) + pts.map((p, i) => `Q${r1(p[0])} ${r1(p[1])} ${m(p, pts[(i + 1) % n])}`).join('') + 'Z';
-  const rib = mix(fill, '#f2f7d8', .55), e = mid(.86);
+  const rib = k.verde === edad ? '#1f7a40' : mix(fill, '#f2f7d8', .55), e = mid(.86);
   let veins = `M${r1(x)} ${r1(y)}Q${mid(.5).slice(0, 2).map(r1).join(' ')} ${r1(e[0])} ${r1(e[1])}`;
   if (!small) for (const t of [.3, .48, .66]) for (const q of [-1, 1]) {
     const [mx, my, b] = mid(t), l = w * .56;
     veins += `M${r1(mx)} ${r1(my)}l${r1(Math.cos(b + q * .85) * l)} ${r1(Math.sin(b + q * .85) * l)}`;
   }
-  return `<path d="${d}" fill="${fill}" stroke="${k.edge || mix(fill, '#0b3a20', .3)}" stroke-width="${r1(k.edge ? Math.max(1.5, len * .045) : Math.max(.5, len * .009))}" stroke-linejoin="round"/><path d="${veins}" fill="none" stroke="${rib}" stroke-width="${r1(Math.max(.6, len * .016))}" stroke-linecap="round" opacity=".75"/>`;
+  return `<path d="${d}" fill="${fill}" stroke="${edge || mix(fill, '#0b3a20', .3)}" stroke-width="${r1(edge ? Math.max(1.5, len * .045) : Math.max(.5, len * .009))}" stroke-linejoin="round"/><path d="${veins}" fill="none" stroke="${rib}" stroke-width="${r1(Math.max(.6, len * .016))}" stroke-linecap="round" opacity=".75"/>`;
 }
 // Capas de atrás hacia delante: [ángulo, largo, ancho, tono de 0 (hoja vieja) a 1 (nueva)]
 const ROSETA = [[-34, .92, .3, .1], [34, .9, .3, .1], [-12, .98, .3, .25], [14, .96, .3, .25], [-82, .98, .27, 0], [82, 1, .27, 0], [-60, .98, .3, .06], [61, .96, .3, .06], [-42, .82, .29, .38], [41, .84, .29, .38], [-4, .82, .32, .6], [-64, .66, .27, .5], [65, .64, .27, .5], [-26, .64, .29, .8], [27, .62, .29, .8], [1, .52, .28, 1]];
@@ -50,6 +51,13 @@ function look(ids, health) {
   const l = { old: '#2f9a55', young: '#7cc95a', vein: '#1c6d3b', edge: '', droop: 0 };
   if (ids.includes('ecLow')) l.old = '#e3cf52';
   if (ids.includes('phHigh')) { l.young = '#f0e27a'; l.vein = '#1f7a40'; }
+  // Carencias de un solo nutriente: `borde` y `verde` dicen si afectan a las hojas viejas o a las nuevas
+  if (ids.includes('def-N')) l.old = '#e3cf52';
+  if (ids.includes('def-P')) l.old = '#6a5078';
+  if (ids.includes('def-K')) l.borde = 'old';
+  if (ids.includes('def-Ca')) l.borde = 'young';
+  if (ids.includes('def-Mg')) { l.old = '#dcd35f'; l.verde = 'old'; }
+  if (ids.includes('def-Fe')) { l.young = '#f0e27a'; l.verde = 'young'; }
   if (ids.includes('phLow')) l.old = '#a3a04c';
   if (ids.includes('ecHigh') || ids.includes('lightHigh')) l.edge = '#96582a';
   if (ids.includes('oxygen') || ids.includes('dry') || ids.includes('roots')) l.droop = 22;
@@ -60,6 +68,7 @@ function look(ids, health) {
 // size 0..1; (x,y) es la base de la planta
 function plant(crop, x, y, size, k, H = 120) {
   const tone = (i, n) => i < n * .55 ? k.old : k.young;
+  const borde = (i, n) => k.edge || (k.borde === (i < n * .55 ? 'old' : 'young') ? '#96582a' : '');
   let o = '';
   if (crop === 'lechuga') {
     const L = 16 + H * .62 * size;
@@ -67,7 +76,7 @@ function plant(crop, x, y, size, k, H = 120) {
       const s = Math.sign(a) || 1, drop = k.droop * (1 - t * .6);
       const deg = Math.sign(a) * Math.min(118, Math.abs(a) + drop);
       const fill = mix(mix(k.old, k.young, t), t < .2 ? '#0f4a2a' : '#ffffff', t < .2 && k.old === '#2f9a55' ? .16 : t * .06);
-      o += ruffle(x, y, deg, L * l, L * w, s * (Math.abs(a) > 50 ? -.1 : .16), fill, k, i);
+      o += ruffle(x, y, deg, L * l, L * w, s * (Math.abs(a) > 50 ? -.1 : .16), fill, k, i, t < .3 ? 'old' : t > .55 ? 'young' : '');
     }
     return o;
   }
@@ -75,10 +84,10 @@ function plant(crop, x, y, size, k, H = 120) {
   o += `<path d="M${x} ${y}V${r1(y - h)}" stroke="${k.vein}" stroke-width="${r1(2 + 3 * size)}"/>`;
   for (let i = 0; i < n; i++) {
     const yy = y - h * (.15 + .82 * i / (n - 1)), l = (12 + H * .42 * size) * (1 - i * .1);
-    for (const d of [-1, 1]) o += leaf(x, yy, d * (74 - i * 9 + k.droop), l, l * (crop === 'tomate' ? .26 : .36), tone(i, n), k.edge, k.vein);
+    for (const d of [-1, 1]) o += leaf(x, yy, d * (74 - i * 9 + k.droop), l, l * (crop === 'tomate' ? .26 : .36), tone(i, n), borde(i, n), k.vein);
     if (size > .55 && (crop === 'tomate' || crop === 'fresa') && i < 3) o += `<circle cx="${r1(x + (i % 2 ? 15 : -15) * size)}" cy="${r1(yy + 7)}" r="${crop === 'tomate' ? 9 * size : 5.5 * size}" fill="#e2412e"/>`;
   }
-  return o + leaf(x, y - h, 0, 10 + 18 * size, 5 + 6 * size, k.young, k.edge, k.vein);
+  return o + leaf(x, y - h, 0, 10 + 18 * size, 5 + 6 * size, k.young, borde(n, n), k.vein);
 }
 
 // Maceta de rejilla colgada de la bandeja

@@ -154,10 +154,12 @@ summary{cursor:pointer;color:var(--sec);min-height:24px}.mis details{font-size:1
 .charts svg{width:100%;height:120px;display:block;touch-action:pan-y}.charts .main svg{flex:1 1 304px;height:304px}.charts h3{margin:0 0 8px;font-size:15px;line-height:20px}
 .set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px;padding-top:32px}.set h2{font-size:20px;line-height:28px;letter-spacing:0;margin-bottom:12px}.set h3.sub{margin:28px 0 12px}.set #n-go{margin-top:16px}.set pre{margin:20px 0 0}
 .set .cols>.check{align-self:center}.note{display:block;margin-top:32px;max-width:96ch}
+.nutr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 48px;align-items:start;margin:0}.nutr h2{font-size:20px;line-height:28px;letter-spacing:0;margin-bottom:8px}.nutr p{color:var(--sec);font-size:15px;line-height:22px}.nutr .row{margin-top:16px}
+.ana{list-style:none;margin:16px 0;padding:0;max-width:none}.ana li{display:grid;grid-template-columns:88px minmax(0,1fr) 72px 168px;gap:4px 16px;align-items:center;margin:0;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:20px;font-variant-numeric:tabular-nums}.ana .trk i{opacity:.32}.ana .mal{color:var(--bad)}.ana .mal u{background:var(--bad)}
 /* gráficas */
 svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
 .ln{fill:none;stroke:var(--water);stroke-width:2;stroke-linejoin:round}.ok-band{fill:var(--leaf);opacity:.14}.ax{fill:var(--mut);font-size:12px}.gr{stroke:var(--line)}
-@media(max-width:1000px){.lab,.taller,.curva,.set{grid-template-columns:minmax(0,1fr)}.split,.prose{grid-template-columns:minmax(0,1fr);gap:24px}.side{position:static}
+@media(max-width:1000px){.nutr,.lab,.taller,.curva,.set{grid-template-columns:minmax(0,1fr)}.split,.prose{grid-template-columns:minmax(0,1fr);gap:24px}.side{position:static}
 .prose{padding-inline:0;row-gap:0}.prose>*,.prose>h2,.prose>h3{grid-column:1}.prose>:is(h2,h3)+*{margin-top:12px}.els{grid-template-columns:repeat(7,minmax(0,1fr))}
 .hero{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column-reverse}.hero .ancha{position:static}.hero .ancha text{font-size:22px}.hero .in{width:100%;height:auto;padding-block:48px 16px}}
 @media(max-width:680px){.hero .ancha{display:none}.hero .alta{display:block;position:static;overflow:hidden}.in{padding-inline:16px}.band{padding-block:48px}.top{padding-inline:16px;gap:8px}.top nav{gap:0}.top nav a{padding-inline:8px;font-size:14px}.top .brand{font-size:15px;gap:6px}
@@ -170,6 +172,7 @@ h1{font-size:32px;line-height:36px}.hero h1{font-size:40px}.hero p{margin:16px 0
 .grp{grid-template-columns:minmax(0,1fr)}.grp .trio{grid-column:1}.time .go,.time .seg{flex:1 1 100%}.quiet{margin:0}
 .taller .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.charts.in{margin-inline:16px}.charts .main{grid-row:auto}.charts .main svg{flex:none;height:220px}
 .pn .btn{flex:1 1 100%}
+.ana li{grid-template-columns:minmax(0,1fr) auto}.ana .trk{grid-row:2;grid-column:1/-1}.ana li>:last-child{grid-column:1/-1}
 .ficha dl{grid-template-columns:fit-content(44%) minmax(0,1fr)}.guia .seg,.etapas .seg{flex-wrap:wrap}
 .cols.tres{grid-template-columns:minmax(0,1fr)}.etq>div{grid-template-columns:repeat(3,minmax(0,1fr))}
 .stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0 2px 120px;text-align:start}.stack td::before{content:attr(data-l);float:left;width:112px;margin-left:-120px;color:var(--mut)}}

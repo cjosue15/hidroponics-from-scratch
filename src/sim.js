@@ -3,6 +3,8 @@
 // Es un modelo didáctico: la química del pH y el balance de masas son reales
 // (simplificados); las tasas de crecimiento y daño están calibradas para dar
 // órdenes de magnitud creíbles, no para predecir una cosecha.
+import { SALES as SOLIDAS } from './nutricion.js';
+
 // Rangos: [muerte, inicio óptimo, fin óptimo, muerte]
 const CROPS = {
   lechuga:  { name: 'Lechuga',  ph: [3.8, 5.5, 6.3, 8.2], ec: [0.1, 0.8, 1.8, 4.0], ecRec: [1.2, 1.8], dli: [2, 12, 17, 35],  temp: [6, 17, 23, 34],  start: 3,  max: 220,  rgr: 0.22, water: 0.30, feed: 1.2 },
@@ -17,6 +19,25 @@ const WATERS = {
   blanda:  { name: 'Grifo blanda',    alk: 1.0, ec: 0.2,  ph: 7.3 },
   dura:    { name: 'Grifo dura',      alk: 4.0, ec: 0.7,  ph: 7.7 },
 };
+
+// --- Nutrientes uno a uno -------------------------------------------------
+// s.E guarda los mg de cada uno en el tanque; el fósforo ya vive en s.P (mmol). La EC (s.N + s.R) sigue siendo el total que ve el medidor.
+// POR_EC: ppm que hay por cada mS/cm en un A y B equilibrado (la receta de hojas, llevada a EC 1).
+const POR_EC = { N: 125, P: 24.8, K: 175, Ca: 75, Mg: 20, Fe: .8 };
+const IDS = Object.keys(POR_EC), P_MOL = 30.97;
+// ppm por debajo de los que la planta empieza a pasar hambre. Umbrales didácticos, no de análisis.
+const MINIMO = {
+  lechuga:  { N: 60, P: 12, K: 80,  Ca: 35, Mg: 9,  Fe: .4 },
+  albahaca: { N: 60, P: 12, K: 80,  Ca: 35, Mg: 9,  Fe: .4 },
+  tomate:   { N: 80, P: 25, K: 110, Ca: 80, Mg: 20, Fe: .7 },
+  fresa:    { N: 60, P: 15, K: 90,  Ca: 45, Mg: 12, Fe: .5 },
+};
+const EN_AGUA = { osmosis: {}, blanda: { Ca: 15, Mg: 3 }, dura: { Ca: 60, Mg: 12 } };   // ppm de la dureza
+const SALES = { ...SOLIDAS, hierro: { nombre: 'Quelato de hierro', grado: '6 % Fe', pct: { Fe: 6 } } };
+const ecIones = (K, Ca, Mg) => (K / 39.1 + Ca / 20.04 + Mg / 12.15) / 10;   // mg/L → mS/cm, por los cationes
+const PESO_EC = (() => { const t = ecIones(POR_EC.K, POR_EC.Ca, POR_EC.Mg); return { K: ecIones(POR_EC.K, 0, 0) / t, Ca: ecIones(0, POR_EC.Ca, 0) / t, Mg: ecIones(0, 0, POR_EC.Mg) / t }; })();
+const vacio = () => ({ N: 0, K: 0, Ca: 0, Mg: 0, Fe: 0 });
+const lleno = () => Object.fromEntries(IDS.map(i => [i, 1]));
 
 const PK_CO2 = 6.35, PK_P = 7.2;
 const P_PER_EC = 0.8;     // mmol de fosfato por litro y por cada mS/cm de nutriente
@@ -62,6 +83,7 @@ function create(opts = {}) {
     crop: o.crop, plants: o.plants, cap: o.volume, waterType: o.water, temp: o.temp,
     ppfd: o.ppfd, hours: o.hours, pump: o.pump, auto: o.auto,
     t: 0, W: 0, N: 0, R: 0, B: 0, C: 0, P: 0,
+    E: vacio(), tej: lleno(),   // tej: reserva de cada nutriente dentro de la planta, de 0 a 1
     mass: o.mass ?? CROPS[o.crop].start, health: 1, roots: 1, DO: 8,
     used: { acid: 0, base: 0, nut: 0, water: 0, doses: 0 }, hist: [],
   };
@@ -84,16 +106,24 @@ function addWater(s, liters, type = s.waterType) {
   const L = Math.min(liters, s.cap - s.W), w = WATERS[type];
   if (L <= 0) return 0;
   s.W += L; s.R += w.ec * L; s.B += (w.alk + BUF * (w.ph - 6)) * L; s.C += carbonOf(w) * L;
+  for (const i in EN_AGUA[type]) s.E[i] += EN_AGUA[type][i] * L;
   s.used.water += L;
   return L;
 }
 function addNutrient(s, ml) {            // ml de A y otros tantos de B
+  for (const i in s.E) s.E[i] += ml * NUT_EC * POR_EC[i];
   s.N += ml * NUT_EC; s.P += ml * NUT_EC * P_PER_EC; s.used.nut += ml;
+}
+function addSalt(s, id, g) {             // una sola sal, en gramos: 1 g al 1 % son 10 mg
+  const mg = i => (SALES[id].pct[i] || 0) * 10 * g;
+  for (const i in s.E) s.E[i] += mg(i);
+  s.P += mg('P') / P_MOL; s.N += ecIones(mg('K'), mg('Ca'), mg('Mg'));
 }
 function addAcid(s, ml) { s.B -= ml; s.used.acid += ml; }               // 1 mL = 1 meq
 function addBase(s, ml) { s.B += ml; s.R += ml * 0.07; s.used.base += ml; }
 function drain(s, fraction) {
   for (const k of ['W', 'N', 'R', 'B', 'C', 'P']) s[k] *= 1 - fraction;
+  for (const i in s.E) s.E[i] *= 1 - fraction;
 }
 function change(s) { drain(s, 1); addWater(s, s.cap); }
 function setPH(s, target) {              // atajo para montar escenarios
@@ -109,6 +139,31 @@ function targetDO(s) {
   const density = s.mass * s.plants / Math.max(s.W, 1);
   return sat / (1 + density / 12);
 }
+const ppm = (s, i) => s.W < .05 ? 0 : (i === 'P' ? s.P * P_MOL : s.E[i]) / s.W;
+// Lo que la raíz aprovecha de verdad: mucho potasio frente a magnesio o calcio los deja fuera
+function util(s, i) {
+  const x = ppm(s, i), k = ppm(s, 'K');
+  return i === 'Mg' ? Math.min(x, x * 9.6 * x / Math.max(k, 1e-9)) : i === 'Ca' ? Math.min(x, x * 5 * x / Math.max(k, 1e-9)) : x;
+}
+// Análisis del agua, nutriente a nutriente
+function analisis(s) {
+  const c = CROPS[s.crop], p = ph(s);
+  const filas = IDS.map(id => {
+    const x = ppm(s, id), min = MINIMO[s.crop][id], max = POR_EC[id] * c.ec[2] * 1.4;
+    const estado = x < min ? 'falta' : util(s, id) < min ? 'compite' : (id === 'Fe' || id === 'P') && p > c.ph[2] + .2 || (id === 'Ca' || id === 'Mg') && p < c.ph[1] - .2 ? 'bloqueado' : x > max ? 'sobra' : 'bien';
+    return { id, ppm: x, min, max, estado, reserva: s.tej[id] };
+  });
+  if (filas.some(x => x.estado === 'compite')) filas.find(x => x.id === 'K').estado = 'frena';
+  return filas;
+}
+// Tanques guardados antes de contar cada nutriente: se suponen equilibrados
+function completar(s) {
+  if (!s.E) {
+    s.E = vacio(); s.tej = lleno();
+    for (const i in s.E) s.E[i] = s.N * POR_EC[i] + (EN_AGUA[s.waterType][i] || 0) * s.W;
+  }
+  return s;
+}
 function factors(s) {
   const c = CROPS[s.crop], total = ec(s), feed = feedEc(s);
   const low = fit(feed, [c.ec[0], c.ec[1], 99, 100]), high = fit(total, [-2, -1, c.ec[2], c.ec[3]]);
@@ -116,6 +171,7 @@ function factors(s) {
     ph: fit(ph(s), c.ph), ec: Math.min(low, high), temp: fit(s.temp, c.temp),
     oxygen: fit(s.DO, [1.5, 5, 99, 100]), light: fit(dliOf(s.ppfd, s.hours), c.dli),
     water: s.W < s.cap * 0.05 ? 0 : 1,
+    nut: Math.min(1, Math.min(...IDS.map(i => s.tej[i])) / .75),
   };
 }
 
@@ -142,7 +198,14 @@ function step(s) {
     const pOut = s.P * eaten / s.N;
     s.P -= pOut; s.B -= pOut / (1 + 10 ** (PK_P - pNow));
   }
-  s.N -= eaten; s.W -= drink;
+  // Cada nutriente sale en la proporción de la receta mientras quede; si falta uno, también se absorbe menos del total
+  const parte = {};
+  for (const i in s.E) {
+    const quiere = eaten * POR_EC[i], hay = Math.min(1, ppm(s, i) / (.25 * MINIMO[s.crop][i]));
+    const toma = Math.min(quiere * hay, s.E[i] * .5);
+    parte[i] = quiere ? toma / quiere : 1; s.E[i] -= toma;
+  }
+  s.N -= eaten * (parte.K * PESO_EC.K + parte.Ca * PESO_EC.Ca + parte.Mg * PESO_EC.Mg); s.W -= drink;
   s.B += eaten * 0.5;                    // nitrato dentro, OH-/HCO3- fuera: el pH sube
 
   // 2. CO2: la solución se equilibra con el aire (por eso el pH "rebota")
@@ -159,9 +222,12 @@ function step(s) {
   if (pNow < 4.5) rootD = Math.min(rootD, -(4.5 - pNow) * 0.2);
   s.roots = clamp(s.roots + rootD * dt, 0.05, 1);
 
+  // Reservas: bajan y suben en días, por eso el síntoma llega tarde y la mejora también
+  if (alive) for (const i of IDS) s.tej[i] += (clamp(util(s, i) / MINIMO[s.crop][i], 0, 1) - s.tej[i]) * .3 * dt;
+
   // 4. Crecimiento (ley del mínimo de Liebig) y salud
   if (alive) {
-    const worst = Math.min(f.ph, f.ec, f.temp, f.oxygen, f.water, s.roots * 1.25);
+    const worst = Math.min(f.ph, f.ec, f.temp, f.oxygen, f.water, f.nut, s.roots * 1.25);
     if (worst < 0.55) s.health -= (0.55 - worst) * 0.45 * dt;
     else s.health += 0.08 * worst * dt;
     if (!f.water) s.health -= 0.8 * dt;
@@ -193,6 +259,15 @@ function inRange(s) {
   return { ph: p >= c.ph[1] && p <= c.ph[2], ec: e >= c.ec[1] && e <= c.ec[2] };
 }
 
+const SINTOMAS = {
+  N: ['Hojas de abajo amarillas', 'Se aclaran enteras y la planta crece poco. Es un nutriente móvil: lo está sacando de las hojas viejas.'],
+  P: ['Hojas viejas oscuras y moradas', 'La planta se queda pequeña y las hojas de abajo toman un tono morado. También es móvil.'],
+  K: ['Bordes quemados en las hojas viejas', 'El daño empieza abajo y por el borde. Es móvil: la planta lo retira de las hojas viejas.'],
+  Ca: ['Puntas quemadas en las hojas nuevas', 'Lo nuevo nace dañado y lo viejo sigue sano. Es inmóvil: no se puede mover de una hoja a otra.'],
+  Mg: ['Hojas viejas amarillas con nervios verdes', 'El amarillo aparece abajo y entre los nervios. Es móvil y va en el centro de la clorofila.'],
+  Fe: ['Hojas nuevas amarillas con nervios verdes', 'El amarillo aparece arriba y entre los nervios. Es inmóvil: lo nuevo se queda sin él.'],
+};
+
 // Qué se ve en la planta y por qué. Devuelve los problemas de mayor a menor.
 function diagnose(s) {
   const c = CROPS[s.crop], f = factors(s), p = ph(s), out = [];
@@ -207,6 +282,8 @@ function diagnose(s) {
     : add('ecLow', 1 - f.ec, 'Falta nutriente', ec(s) - feedEc(s) > 0.4
         ? 'Tu medidor marca EC, pero buena parte son sales propias del agua dura, no alimento.'
         : 'La planta recicla el nitrógeno de las hojas viejas: amarillean las de abajo.', 'Añade A y B en partes iguales.');
+  // Solo el síntoma: qué falta y por qué lo dice el análisis. Con la EC baja ya avisa «Falta nutriente».
+  for (const i of IDS) if (s.tej[i] < .8 && s.tej[i] < f.ec) add('def-' + i, 1 - s.tej[i], ...SINTOMAS[i], 'Abre el análisis del agua antes de añadir nada: puede faltar, o estar y no entrar.');
   if (f.oxygen < 1) add('oxygen', 1 - f.oxygen, 'Poco oxígeno en la raíz', 'La raíz respira. Sin oxígeno se vuelve marrón, blanda, y deja de absorber.', s.pump ? 'Baja la temperatura del agua.' : 'Enciende el aireador.');
   if (f.temp < 1) add('temp', 1 - f.temp, s.temp > 20 ? 'Solución caliente' : 'Solución fría', s.temp > 20 ? 'El agua caliente guarda menos oxígeno y favorece la pudrición de raíz.' : 'El frío frena la absorción y el crecimiento.', 'Acércala a 18–22 °C.');
   if (f.light < 1) dliOf(s.ppfd, s.hours) < c.dli[1]
@@ -218,5 +295,5 @@ function diagnose(s) {
 
 const clone = s => JSON.parse(JSON.stringify(s));
 
-export default { CROPS, WATERS, BUF, NUT_EC, P_PER_EC, create, step, ph, ec, feedEc, addWater, addNutrient, addAcid, addBase,
+export default { SALES, addSalt, ppm, analisis, completar, CROPS, WATERS, BUF, NUT_EC, P_PER_EC, create, step, ph, ec, feedEc, addWater, addNutrient, addAcid, addBase,
   drain, change, factors, diagnose, inRange, dliOf, doSat, solvePH, carbonOf, clone, fit, clamp };

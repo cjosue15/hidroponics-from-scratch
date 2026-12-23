@@ -9,16 +9,17 @@
   import Lienzo from './Lienzo.svelte';
   import Medidor from './Medidor.svelte';
   import Rango from './Rango.svelte';
+  import Analisis from './Analisis.svelte';
 
   // El motor modifica el estado en el sitio: `refrescar` cambia la referencia para que Svelte lo note.
-  let sim = $state.raw(null), antes = $state.raw([]), reloj = $state(null), dosis = $state(5), nota = $state('');
+  let sim = $state.raw(null), antes = $state.raw([]), reloj = $state(null), dosis = $state(5), nota = $state(''), sal = $state('nitratoCa'), gramos = $state(5);
   let nuevo = $state({});   // formulario «Montar un tanque nuevo»
   const buscar = id => Misiones.list.find(m => m.id === id);
   const refrescar = () => { sim = { ...sim }; };
   const guardarSim = () => guardar(d => { d.sim = sim; });
   const recordar = () => { antes = [...antes.slice(-39), S.clone(sim)]; };
   const parar = () => { clearInterval(reloj); reloj = null; };
-  const poner = s => { sim = s; nuevo = { cultivo: s.crop, agua: s.waterType, litros: s.cap, plantas: s.plants }; };
+  const poner = s => { sim = S.completar(s); nuevo = { cultivo: s.crop, agua: s.waterType, litros: s.cap, plantas: s.plants }; };
 
   function empezar(id) {
     parar(); antes = []; nota = '';
@@ -36,6 +37,7 @@
   const saltar = h => { recordar(); nota = ''; avanzar(h); guardarSim(); };
   const ACCIONES = {
     nut: () => { S.addNutrient(sim, dosis); return `Añadiste ${dosis} mL de A y ${dosis} mL de B.`; },
+    sal: () => { S.addSalt(sim, sal, gramos); return `Añadiste ${gramos} g de ${S.SALES[sal].nombre.toLowerCase()}.`; },
     acid: () => { S.addAcid(sim, dosis); return `Añadiste ${dosis} mL de pH−.`; },
     base: () => { S.addBase(sim, dosis); return `Añadiste ${dosis} mL de pH+.`; },
     fill: () => `Añadiste ${S.addWater(sim, sim.cap).toFixed(1)} L de agua.`,
@@ -114,9 +116,14 @@
         <div class="trio">{@render accion('nut', 'Nutriente A y B')}{@render accion('acid', 'pH−')}{@render accion('base', 'pH+')}</div></div>
       <div class="grp"><span>Agua</span><div class="trio">{@render accion('fill', 'Rellenar')}{@render accion('drain', 'Vaciar 25 %')}{@render accion('change', 'Cambiar toda')}</div></div></div>
     <div class="say" aria-live="polite"><p class="mut">Día {Math.floor(sim.t / 24)}, hora {sim.t % 24}. {nota}</p>{#each avisos as x (x.title)}<h3>{x.title}</h3><p>{x.why} <b>{x.fix}</b></p>{:else}<h3>Todo en orden</h3><p>Avanza el tiempo y vuelve a medir. La mejor corrección suele ser ninguna.</p>{/each}</div></div></div></section>
+<section class="labs"><div class="in"><div class="wid nutr">
+  <Analisis datos={S.analisis(sim)} vivo={sim.health > 0} />
+  <div><h2>Añadir una sola sal</h2><p>Corrige un nutriente sin tocar los demás. Mira qué más lleva cada una.</p>
+    <label for="l-sal">Sal<select id="l-sal" bind:value={sal}>{#each Object.entries(S.SALES) as [k, x] (k)}<option value={k}>{x.nombre} ({Object.keys(x.pct).join(' + ')})</option>{/each}</select></label>
+    <div class="row"><Grupo class="seg" etiqueta="Gramos de sal" opciones={[1, 5, 10].map(x => [x, x + ' g'])} bind:value={gramos} />{@render accion('sal', 'Añadir al tanque')}</div></div></div></div></section>
 <section class="labs"><div class="in charts"><div class="main"><h3>pH</h3><Lienzo aria-label="Historial de pH" pintar={svg => D.line(svg, serie('ph', ph), { band: [c.ph[1], c.ph[2]], lo: 5, hi: 7, xf })} /></div><div><h3>EC (mS/cm)</h3><Lienzo aria-label="Historial de EC" pintar={svg => D.line(svg, serie('ec', ec), { band: [c.ec[1], c.ec[2]], lo: 0, xf })} /></div><div><h3>Peso por planta (g)</h3><Lienzo aria-label="Historial de peso" pintar={svg => D.line(svg, serie('mass', sim.mass), { lo: 0, xf, yf: 0 })} /></div></div></section>
 <section class="labs"><div class="in set"><div><h2>Ambiente y tanque</h2><div class="cols">{@render ajuste('temp', 'Agua (°C)', 10, 34, 1)}{@render ajuste('ppfd', 'Luz (PPFD)', 0, 800, 10)}{@render ajuste('hours', 'Horas de luz', 0, 24, 1)}<label class="check" for="s-pump"><input type="checkbox" id="s-pump" bind:checked={() => sim.pump, v => ajustar('pump', v)}>Aireador encendido</label></div>
     <h3 class="sub">Montar un tanque nuevo</h3><div class="cols"><label for="n-crop">Cultivo<select id="n-crop" bind:value={nuevo.cultivo}>{@render lista(S.CROPS)}</select></label><label for="n-water">Agua<select id="n-water" bind:value={nuevo.agua}>{@render lista(S.WATERS)}</select></label><label for="n-vol">Litros<input type="number" id="n-vol" min="5" max="200" bind:value={nuevo.litros}></label><label for="n-n">Plantas<input type="number" id="n-n" min="1" max="20" bind:value={nuevo.plantas}></label></div><button type="button" id="n-go" onclick={montar}>Crear en modo libre</button></div>
   <div><h2>Autopiloto</h2><label class="check" for="a-on"><input type="checkbox" id="a-on" bind:checked={() => sim.auto.on, v => auto('on', v)}>Encendido</label><label class="check" for="a-fill"><input type="checkbox" id="a-fill" bind:checked={() => sim.auto.fill, v => auto('fill', v)}>Rellenar agua automáticamente</label><div class="cols">{@render piloto('ph', 'pH objetivo', 5, 7, .1)}{@render piloto('band', 'Banda muerta (±)', .05, .8, .05)}{@render piloto('ml', 'Dosis de pH (mL)', 1, 20, 1)}{@render piloto('every', 'Revisar cada (h)', 1, 24, 1)}{@render piloto('ec', 'EC mínima objetivo', .4, 4, .1)}{@render piloto('nut', 'Dosis de A y B (mL)', 0, 20, 1)}</div><pre><code>{codigo}</code></pre></div></div>
-  <div class="in"><small class="note">En el simulador, 1 mL de pH− o pH+ equivale a 1 meq (solución 1 N), y 1 mL de A más 1 mL de B por litro suben la EC 0.4. Los productos reales tienen otras concentraciones. Tu avance se guarda solo en este navegador.</small></div></section>
+  <div class="in"><small class="note">En el simulador, 1 mL de pH− o pH+ equivale a 1 meq (solución 1 N), y 1 mL de A más 1 mL de B por litro suben la EC 0.4. Los productos reales tienen otras concentraciones. Los umbrales de cada nutriente son aproximados y no se simula la toxicidad por exceso de uno solo. Tu avance se guarda solo en este navegador.</small></div></section>
 {/if}

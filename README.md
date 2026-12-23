@@ -52,5 +52,6 @@ console.log(S.ph(s), S.ec(s), s.mass, s.health);
 ## Límites del modelo
 
 El pH sale de un balance de bicarbonato, fosfato y CO₂. El crecimiento, el consumo y los daños
-son aproximaciones calibradas a órdenes de magnitud publicados. No modela nutrientes
-individuales, plagas ni las raíces aéreas del método Kratky.
+son aproximaciones calibradas a órdenes de magnitud publicados. Sigue N, P, K, Ca, Mg y Fe por
+separado, con umbrales didácticos y competencia del potasio con el calcio y el magnesio. No modela otros
+micronutrientes, toxicidad por exceso, plagas ni las raíces aéreas del método Kratky.
