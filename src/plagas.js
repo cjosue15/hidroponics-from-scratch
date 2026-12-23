@@ -45,7 +45,7 @@ export const CASOS = [
     hallazgos: {
       enves: ['Grupos de insectos verdes y blandos, con pieles blancas vacías alrededor.', 'pulgon'],
       brotes: ['Pegajosos al tacto, con más insectos en los pliegues.', 'pulgon'], raiz: ['Blanca y firme.'],
-      sustrato: ['El cubo de germinación está limpio.'], trampa: ['Un insecto verde con alas.'], medidores: ['EC 1.4, pH 5.8. Agua a 20 °C.'],
+      sustrato: ['La esponja de siembra está limpia.'], trampa: ['Un insecto verde con alas.'], medidores: ['EC 1.4, pH 5.8. Agua a 20 °C.'],
     },
     causa: [['Pulgón', 'Falta de calcio', 'Mosca blanca'], 0, 'El culpable está a la vista. La falta de calcio quema las puntas y no deja la hoja pegajosa.', 'Fíjate en lo que hay en el envés y en si están quemadas las puntas.'],
     medida: [['Echar jabón en el tanque', 'Añadir calcio', 'Quitarlos con un chorro de agua'], 2, 'Sujeta la planta y moja el envés, sin que el agua sucia caiga al tanque. Revisa de nuevo a los dos días.', 'El tanque está bien, y lo que eches en él llega a todas las plantas.'],
@@ -77,7 +77,7 @@ export const CASOS = [
     aspecto: ['roots'],
     hallazgos: {
       enves: ['Limpio.'], brotes: ['Caídos, sin insectos.'], raiz: ['Marrón y blanda. Se deshace entre los dedos y huele mal.', 'raiz'],
-      sustrato: ['Algas verdes en el cubo de germinación.'], trampa: ['Tres mosquitos.'], medidores: ['EC 1.4, pH 5.9. Agua a 27 °C.'],
+      sustrato: ['Algas verdes en la esponja de siembra.'], trampa: ['Tres mosquitos.'], medidores: ['EC 1.4, pH 5.9. Agua a 27 °C.'],
     },
     causa: [['Le falta agua', 'Pudrición de raíz', 'Mosquito del sustrato'], 1, 'Hay agua, pero la raíz está podrida y no puede tomarla. El agua caliente favorece al organismo que la pudre y guarda menos oxígeno.', 'Agua no falta. Mira el órgano que tiene que tomarla.'],
     medida: [['Retirarla y renovar el agua, fresca y con aire', 'Rellenar el depósito', 'Subir la EC'], 0, 'El agua compartida lleva la infección a las demás. Limpia y desinfecta el tanque antes de llenarlo.', 'Las otras tres lechugas beben de la misma agua.'],

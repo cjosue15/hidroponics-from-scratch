@@ -1,5 +1,5 @@
 ---
-orden: 16
+orden: 17
 titulo: "Construye un circuito con bomba"
 resumen: "Un depósito, una bomba que sube el agua y la gravedad que la devuelve. Aprende a dimensionarlo, montarlo y probarlo sin inundar la casa."
 minutos: 20
@@ -27,6 +27,7 @@ preguntas:
     correcta: 1
     porque: "El agua de canales y mangueras baja al depósito. Haz la prueba de apagón antes de poner plantas."
 ---
+import { leccion } from '../../rutas.js';
 
 ### El recorrido del agua
 
@@ -66,7 +67,20 @@ El número grande de la caja es el caudal sin subir nada. A la altura máxima, e
 7. **Prueba en seco de plantas.** Solo con agua, 24 horas. Papel de cocina bajo cada unión delata las fugas.
 8. **Prueba de apagón.** Desenchufa la bomba y mira: toda el agua debe caber en el depósito.
 9. **Regula.** Llena una jarra a la salida de cada canal durante 30 segundos y duplica el volumen: son los L/min. Ajusta hasta igualarlos.
-10. **Solución y plantas.** Añade A, B y pH, espera una hora de circulación, mide y trasplanta plántulas cuya raíz ya asome del cubo.
+10. **Solución y plantas.** Añade A, B y pH, espera una hora de circulación, mide y trasplanta plántulas cuya raíz ya asome bajo la canastilla. En <a href={leccion('semillero')}>Del semillero al sistema</a> está el paso a paso.
+
+### Si usas tubo de PVC de 3 pulgadas
+
+Es una opción barata y sirve para lechuga y otras hojas. Como el fondo es redondo, el agua se junta en el centro, así que cuida más el nivel y la raíz.
+
+- **Agujeros:** marca una línea recta a lo largo del tubo. Usa broca de copa de 5 cm, con un agujero cada 20 cm, y prueba tu canastilla en un retal antes de perforar todo.
+- **Largo:** mejor varios tubos de 1.5 a 2.5 m que uno muy largo. Al final de un tubo largo llegan menos oxígeno y agua más caliente.
+- **Salida:** una reducción de 75 a 50 mm deja un escalón que retiene cerca de 1 cm de agua. Ayuda a las raíces cortas y guarda una pequeña reserva si se va la luz. Hazla desmontable, para quitarla cuando crezcan.
+- **Extremos:** ponles tapas que se puedan abrir. Tendrás que sacar raíces y limpiar.
+- **Separación:** pon los tubos **uno al lado del otro**, a unos 20 o 25 cm entre centros. Apilados, los de arriba dan sombra: cada nivel necesitaría su propia lámpara. En el dibujo se ven escalonados solo para que se distingan.
+- **Sol directo:** cubre los tubos o píntalos de blanco por fuera, sobre una capa oscura que no deje pasar la luz. Llevan poca agua y se calientan rápido.
+
+El pepino y el tomate no van aquí: su raíz necesita más espacio.
 
 ### El mismo circuito, otros sistemas
 
@@ -75,7 +89,7 @@ El número grande de la caja es el caudal sin subir nada. A la altura máxima, e
 | NFT | Canales inclinados | Continua |
 | Inundación y drenaje | Bandeja con rebosadero, en vez de canales | 15 min, varias veces al día |
 | Goteo | Macetas y goteros; exige filtro fino | Riegos cortos con temporizador |
-| DWC recirculante | Cubos unidos por tubo ancho | Continua, más aireador |
+| DWC recirculante | Baldes unidos por tubo ancho | Continua, más aireador |
 
 Si es tu primer circuito, considera **inundación y drenaje**: el sustrato guarda humedad y te perdona un corte de luz. En ese sistema, el rebosadero debe evacuar más agua de la que mete la bomba.
 

@@ -28,14 +28,14 @@ export const SISTEMAS = [
 
 export const LISTA = [
   ['Depósito opaco de 20 L con tapa', 'Plástico apto para alimentos (PEAD o PP).'],
-  ['4 cestas de 5 cm y arcilla expandida', 'Haz los agujeros con broca de corona, a unos 15–20 cm.'],
+  ['4 canastillas de 5 cm y arcilla expandida', 'Haz los agujeros con broca de corona, a unos 15–20 cm.'],
   ['Aireador, manguera, piedra difusora y válvula antirretorno', 'La válvula evita que el agua vuelva a la bomba si se va la luz.'],
   ['Medidor de pH y líquidos de calibración 4 y 7', 'Es la compra en la que no conviene ahorrar.'],
   ['Medidor de EC en mS/cm', 'Con compensación de temperatura.'],
   ['Fertilizante hidropónico A y B', 'Que incluya calcio y micronutrientes.'],
   ['pH− (y un poco de pH+)', 'Con guantes y gafas.'],
   ['Lámpara LED blanca y temporizador', 'De 14 a 16 h. Que publique su PPFD.'],
-  ['Cubos de germinación y semillas de lechuga', 'Una variedad de hoja suelta es la más agradecida.'],
+  ['Esponjas de siembra y semillas de lechuga', 'Una variedad de hoja suelta es la más agradecida.'],
   ['Termómetro de agua', 'Para mantenerte entre 18 y 22 °C.'],
 ];
 
@@ -44,7 +44,7 @@ export const MATERIALES = [
   ['Bomba sumergible con prefiltro', 'Elegida por su curva a tu altura. Mejor si compras dos.'],
   ['Manguera opaca de 16 mm interior y válvula de paso', 'Oscura, para que no crezcan algas.'],
   ['Colector con tapón y microtubos', 'Una salida por canal.'],
-  ['4 canales de cultivo de 2 m', 'De perfil plano y material apto para alimentos.'],
+  ['4 canales de cultivo de 2 m', 'De perfil plano, o tubo de PVC de 3 pulgadas apto para agua potable.'],
   ['Tubo de retorno de 32 mm interior o más', 'Con codos suaves y rejilla.'],
   ['Soporte rígido y nivel', 'Regulable, para ajustar la pendiente.'],
   ['Abrazaderas, juntas pasamuros y cinta de teflón', 'Una abrazadera por unión.'],
@@ -71,6 +71,10 @@ export const FUENTES = [
   ['University of Florida: fertilización de hortalizas de invernadero', 'https://ask.ifas.ufl.edu/publication/CV265', 'Carencias y competencia entre nutrientes'],
   ['University of Arizona: nutrición de cultivos en invernadero', 'https://www.ceac.arizona.edu/sites/default/files/Ch10.pdf', 'Recetas de tomate y pepino'],
   ['Greenhouse Grower: pepino hidropónico', 'https://www.greenhousegrower.com/production/everything-you-need-to-know-about-hydroponic-cucumber-production/', 'EC y potasio del pepino'],
+  ['Alabama Extension: plántulas para hidroponía', 'https://www.aces.edu/blog/topics/crop-production/transplant-production-for-hydroponic-greenhouse-systems/', 'Esponjas, riego, días y temperatura'],
+  ['University of Illinois: prueba de germinación en casa', 'https://extension.illinois.edu/blogs/good-growing/2023-01-20-are-my-seeds-still-good-testing-seed-germination', 'Prueba con papel húmedo y qué hacer con el resultado'],
+  ['Plant Physiology: la lechuga y el calor al germinar', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2556833/', 'Límite de 25 a 30 °C'],
+  ['INIA Chile: prototipo hidropónico NFT', 'https://www.portalfruticola.com/noticias/2024/05/14/prototipo-hidroponico-nft', 'Tubo de 75 mm, agujeros, canastillas y salida con reducción'],
   ['UC IPM: plagas y enfermedades de casa y jardín', 'https://ipm.ucanr.edu/home-and-landscape/', 'Señales y control de cada plaga'],
   ['UC IPM: oídio en hortalizas', 'https://ipm.ucanr.edu/home-and-landscape/powdery-mildew-on-vegetables/', 'Temperatura, luz y manejo del oídio'],
   ['UC IPM: mildiu en cucurbitáceas', 'https://ipm.ucanr.edu/home-and-landscape/downy-mildew-on-cucurbits/', 'Diferencias entre mildiu y oídio'],
