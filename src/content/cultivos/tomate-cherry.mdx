@@ -1,0 +1,138 @@
+---
+orden: 2
+nombre: "Tomate cherry"
+resumen: "Pide mucha luz, un hilo del que trepar y unos minutos de poda cada semana. A cambio da racimos durante meses."
+receta: tomate
+datos:
+  - { dato: "Crecimiento", valor: "Casi siempre indeterminado: míralo en el sobre" }
+  - { dato: "Flores", valor: "Se poliniza sola si algo la hace vibrar" }
+  - { dato: "pH", valor: "6.0 a 6.5" }
+  - { dato: "EC", valor: "1.4 a 2.2 con estas recetas" }
+  - { dato: "Día", valor: "Lo ideal, 27 a 29 °C; evita pasar de 32 °C" }
+  - { dato: "Noche", valor: "17 a 22 °C" }
+  - { dato: "Luz (DLI)", valor: "20 a 30 mol/m² al día" }
+  - { dato: "Separación", valor: "Unos 40 cm entre plantas" }
+  - { dato: "Agua, planta adulta", valor: "1 a 2 L al día" }
+  - { dato: "Primera cosecha", valor: "Unos 3 meses desde la siembra" }
+etapas:
+  - nombre: "Germinación"
+    cuando: "Días 0 a 10"
+    ec: "Agua sola"
+    agua: "Sustrato húmedo, sin encharcar"
+    temperatura: "24 a 27 °C"
+    tareas:
+      - "Entierra la semilla a 1 cm."
+      - "Ten paciencia: tarda de 7 a 10 días en asomar."
+    guia: { especie: tomate, nudos: 0 }
+  - nombre: "Plántula"
+    cuando: "Hasta la semana 3 o 4"
+    ec: "Alrededor de 0.7: media receta de inicio"
+    agua: "Poca y frecuente"
+    temperatura: "21 a 27 °C"
+    tareas:
+      - "Dale mucha luz para que el tallo salga grueso."
+      - "Trasplanta cuando mida de 10 a 15 cm."
+    guia: { especie: tomate, nudos: 3 }
+  - nombre: "Guía"
+    cuando: "Del trasplante al 2.º racimo"
+    ec: "Alrededor de 1.4"
+    agua: "Pequeños riegos; nunca la raíz inundada"
+    temperatura: "Hasta 29 °C de día y 17 a 22 °C de noche"
+    tareas:
+      - "Sujeta el tallo al hilo cada pocos días."
+      - "Quita los chupones cada 3 o 4 días, cuando aún son pequeños."
+      - "No fuerces el nitrógeno: haría hoja en vez de flor."
+    guia: { especie: tomate, nudos: 6 }
+  - nombre: "Flor"
+    cuando: "Del 3.º al 5.º racimo"
+    ec: "Alrededor de 1.5"
+    agua: "Regular, sin pasar de seco a empapado"
+    temperatura: "Por encima de 32 °C cuajan mal"
+    tareas:
+      - "Haz vibrar cada racimo uno o dos segundos, al menos cada dos días."
+      - "Hazlo entre las 10 y las 15 h, cuando el aire está más seco."
+    guia: { especie: tomate, nudos: 9, flores: true }
+  - nombre: "Cosecha"
+    cuando: "Desde el tercer mes"
+    ec: "1.7 a 2.2"
+    agua: "1 a 2 L al día por planta"
+    temperatura: "Estable: los cambios bruscos rajan el fruto"
+    tareas:
+      - "Recoge los frutos ya rojos, de arriba del racimo hacia la punta."
+      - "Quita las hojas viejas por debajo del racimo que cosechas."
+      - "Cuando llegue al alambre, suelta hilo y baja la planta."
+    guia: { especie: tomate, nudos: 12, flores: true, frutos: true }
+casos:
+  - texto: "Las flores se secan y caen sin dar fruto. Balcón cerrado, sin viento. 25 °C, EC 1.6, pH 6.2."
+    opciones: ["Nadie mueve las flores", "Falta calcio", "Hace demasiado calor"]
+    correcta: 0
+    porque: "La flor tiene su propio polen, pero hay que soltarlo. Hazla vibrar con un cepillo eléctrico apoyado en el tallo del racimo."
+  - texto: "Planta enorme, verde oscuro, con hojas enroscadas y casi sin flores. Receta de 230 ppm de nitrógeno desde el trasplante."
+    opciones: ["Falta potasio", "Exceso temprano de nitrógeno", "Falta agua"]
+    correcta: 1
+    porque: "La receta de inicio lleva 80 ppm. Con tanto nitrógeno la planta hace hoja y retrasa el fruto."
+  - texto: "Base de los frutos negra y hundida. Calcio 150 ppm, EC 1.7, pH 6.2. El goteo estuvo atascado varios días."
+    opciones: ["Falta calcio en el tanque", "El calcio no llegó al fruto", "Es un hongo del agua"]
+    correcta: 1
+    porque: "El calcio viaja con el agua. Sin riego constante no llega al fruto, aunque el tanque tenga de sobra."
+  - texto: "Los cherrys maduros se rajan. El sustrato se secó el fin de semana y ayer regaste mucho de golpe."
+    opciones: ["El riego pasó de seco a empapado", "Falta magnesio", "El pH está bajo"]
+    correcta: 0
+    porque: "El fruto se hincha más rápido de lo que cede la piel. Riega poco y seguido, y recoge los que ya estén maduros."
+fuentes:
+  - { titulo: "University of Florida: producción de tomate de invernadero", url: "https://ask.ifas.ufl.edu/publication/CV266", dato: "Siembra, temperatura, vibración, poda y agua" }
+  - { titulo: "University of Florida: solución nutritiva para tomate", url: "https://ask.ifas.ufl.edu/publication/CV216", dato: "Receta por etapas" }
+  - { titulo: "University of Arizona: nutrición en invernadero", url: "https://www.ceac.arizona.edu/sites/default/files/Ch10.pdf", dato: "Receta alta" }
+  - { titulo: "Oklahoma State University: EC y pH", url: "https://extension.okstate.edu/fact-sheets/electrical-conductivity-and-ph-guide-for-hydroponics.html", dato: "Rangos generales de tomate" }
+  - { titulo: "Cornell: cherry en túnel alto", url: "https://rvpadmin.cce.cornell.edu/uploads/doc_678.pdf", dato: "Uno o dos tallos" }
+  - { titulo: "University of Arizona: flor y fruto del tomate", url: "https://be.arizona.edu/sites/default/files/2026-01/Module-7-Tomato-Flowers-and-Fruit-Workshop-2026.pdf", dato: "Frutos por racimo" }
+---
+
+### Mira el sobre antes de sembrar
+
+- **Indeterminado:** crece y da racimos sin parar. Es el de esta ficha: necesita hilo y poda.
+- **Determinado o enano:** se queda pequeño y no se podan sus chupones. Es buena opción si tienes poca altura.
+
+Casi todas estas cifras vienen de guías de tomate en general; hay poco publicado solo para cherry. Tómalas como punto de partida.
+
+### Qué sistema usar
+
+**Maceta con perlita o fibra de coco y riego por goteo.** Vive muchos meses y pesa: el hilo tiene que colgar de algo firme.
+
+Evita que la raíz quede inundada. Bastan unas horas para dañarla.
+
+### Qué fertilizante lleva
+
+| Receta (ppm) | N | P | K | Ca | Mg | EC estimada |
+| --- | --- | --- | --- | --- | --- | --- |
+| Del trasplante al 2.º racimo | 80 | 50 | 120 | 150 | 40 | 1.4 |
+| Del 3.º al 5.º racimo | 120 | 50 | 150 | 150 | 50 | 1.5 |
+| Desde el 5.º racimo | 150 | 50 | 200 | 150 | 50 | 1.7 |
+| Receta alta (Arizona) | 200 | 50 | 360 | 185 | 45 | 2.2 |
+
+Otras guías dan para el tomate una EC de 2 a 4. Estas recetas de Florida son más suaves porque allí hace calor y la planta bebe mucho. Empieza por ellas y sube solo si la planta va bien.
+
+### Haz vibrar las flores
+
+Cada flor lleva macho y hembra, así que no hay que pasar polen de una a otra como en el pepino. Solo hay que soltarlo. Fuera lo hace el viento; dentro, tú:
+
+1. Espera a que el racimo tenga flores abiertas.
+2. Apoya un cepillo de dientes eléctrico en el tallito del racimo uno o dos segundos.
+3. Repite al menos cada dos días, sin rozar los frutos pequeños.
+
+### Poda, paso a paso
+
+<Pasos>
+<Paso titulo="Busca el chupón">Es el brote que nace en el ángulo entre el tallo y una hoja. El racimo de flores sale directo del tallo: ese no se toca.</Paso>
+<Paso titulo="Quítalo pequeño">Pellízcalo cada 3 o 4 días, por la mañana y con la planta seca. Uno grande deja una herida grande.</Paso>
+<Paso titulo="Uno o dos tallos">Con un solo tallo es más fácil. En un ensayo de Cornell con cherry en túnel, dos tallos rindieron mejor.</Paso>
+<Paso titulo="Limpia abajo">Quita de cuatro a seis hojas viejas antes de bajar la planta. Corta a ras, sin dejar muñón.</Paso>
+</Pasos>
+
+No confundas el chupón con la punta del tallo: si la cortas, la planta deja de crecer hacia arriba.
+
+### Cuándo cortar
+
+Un racimo de cherry suele llevar de 12 a 24 frutos. Maduran de dentro hacia la punta: recógelos sueltos, ya rojos, cada pocos días.
+
+Guárdalos fuera de la nevera, porque el frío por debajo de 10 °C los daña.

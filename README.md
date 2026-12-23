@@ -11,7 +11,8 @@ Curso interactivo con laboratorio virtual. Páginas estáticas con Astro, leccio
 | Archivo | Contenido |
 |---|---|
 | `src/content/lecciones/*.mdx` | Texto, datos y cuestionario de cada lección |
-| `src/content.config.js` | Campos obligatorios de una lección; si falta uno, la compilación avisa |
+| `src/content/cultivos/*.mdx` | Ficha de cada hortaliza: datos, etapas, casos y fuentes |
+| `src/content.config.js` | Campos obligatorios de lecciones y fichas; si falta uno, la compilación avisa |
 | `src/datos.js` | Minerales, sistemas, materiales y fuentes |
 | `src/components/experimentos/` | Experimento de cada lección |
 | `src/components/Laboratorio.svelte` | Laboratorio |
@@ -29,6 +30,10 @@ Curso interactivo con laboratorio virtual. Páginas estáticas con Astro, leccio
 Crea `src/content/lecciones/mi-leccion.mdx` copiando la cabecera de otra. El nombre del archivo es su dirección y su clave de progreso: no lo cambies después. `orden` decide su posición, y `correcta` cuenta desde 0.
 
 Además de Markdown puedes usar `<Aviso>texto</Aviso>` y `<Pasos><Paso titulo="…">texto</Paso></Pasos>`, con cada `Paso` en su propia línea.
+
+## Añade una ficha de cultivo
+
+Copia `src/content/cultivos/pepino-japones.mdx` y cambia los datos. `receta` es una clave de `RECETAS` en `src/nutricion.js`: si el cultivo no tiene la suya, añádela ahí. Cada etapa puede llevar un dibujo: `guia` para plantas con hilo (`pepino` o `tomate`) o `roseta` para las de hoja.
 
 ## Escribe tu propio controlador
 

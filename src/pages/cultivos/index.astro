@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import ic from '../../iconos.js';
+import { resumenCultivos } from '../../cultivos.js';
+import { cultivo } from '../../rutas.js';
+---
+<Base titulo="Fichas de cultivo" seccion="cultivos">
+<div class="les">
+  <header class="lh"><h1>Fichas de cultivo</h1><p>Las lecciones explican lo que vale para todas las plantas. Cada ficha lo aplica a una hortaliza concreta, de la semilla a la cosecha.</p></header>
+  <ul class="cards">{resumenCultivos.map(c => <li><a href={cultivo(c.id)}><b>{c.nombre}</b><span class="lead">{c.resumen}</span><span class="st">Ver ficha<Fragment set:html={ic('next')} /></span></a></li>)}</ul>
+</div>
+</Base>

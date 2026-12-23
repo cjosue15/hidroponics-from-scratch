@@ -1,0 +1,112 @@
+---
+orden: 1
+nombre: "Lechuga"
+resumen: "La mejor para empezar: rápida, pequeña y con una sola receta. Lo que peor lleva es el calor."
+receta: lechuga
+datos:
+  - { dato: "Tipo de planta", valor: "Hoja, de ciclo corto" }
+  - { dato: "Polinización", valor: "No hace falta: se cosecha antes de florecer" }
+  - { dato: "pH", valor: "5.5 a 6.0" }
+  - { dato: "EC", valor: "1.2 a 1.8 mS/cm" }
+  - { dato: "Día", valor: "Hasta 24 °C" }
+  - { dato: "Noche", valor: "Hasta 18 o 19 °C" }
+  - { dato: "Luz (DLI)", valor: "12 a 17 mol/m² al día" }
+  - { dato: "Separación", valor: "Unos 20 cm entre plantas" }
+  - { dato: "Agua en todo el ciclo", valor: "3 a 6 L por planta" }
+  - { dato: "Cosecha", valor: "35 a 60 días desde la siembra" }
+etapas:
+  - nombre: "Germinación"
+    cuando: "Días 0 a 4"
+    ec: "Agua sola"
+    agua: "Sustrato húmedo, sin encharcar"
+    temperatura: "18 a 22 °C"
+    tareas:
+      - "Deja la semilla en la superficie: necesita algo de luz."
+      - "Tapa la bandeja y destápala en cuanto asome."
+    roseta: 0
+  - nombre: "Plántula"
+    cuando: "Hasta el día 14 a 21"
+    ec: "0.6 a 0.8: media receta"
+    agua: "Al menos un riego al día"
+    temperatura: "18 a 24 °C"
+    tareas:
+      - "Dale luz desde el primer día para que no se estire."
+      - "Trasplanta cuando la raíz asome por el cubo y tenga dos o tres hojas verdaderas."
+    roseta: 0.05
+  - nombre: "Crecimiento"
+    cuando: "Tres o cuatro semanas"
+    ec: "1.2 a 1.6"
+    agua: "Mide el nivel dos o tres veces por semana"
+    temperatura: "Hasta 24 °C de día y 18 o 19 °C de noche"
+    tareas:
+      - "Pon un ventilador suave que mueva las hojas."
+      - "Sepáralas si se tocan."
+      - "Corrige el pH cuando salga de 5.5 a 6.0."
+    roseta: 0.45
+  - nombre: "Cosecha"
+    cuando: "Desde los 35 a 60 días"
+    ec: "1.2 a 1.6"
+    agua: "Revisa a diario: ahora bebe más"
+    temperatura: "Evita el calor: la vuelve amarga"
+    tareas:
+      - "Corta la cabeza entera o solo las hojas de fuera."
+      - "No la dejes de más: si alarga el centro, cosecha ya."
+    roseta: 1
+casos:
+  - texto: "El centro se alarga como un tallo y las hojas saben amargas. Semana de 31 °C. EC 1.4, pH 5.8."
+    opciones: ["Le falta nitrógeno", "Está espigando por el calor", "Le sobra calcio"]
+    correcta: 1
+    porque: "Con calor sostenido, la lechuga pasa a dar flor. No tiene vuelta atrás: cosecha ya y busca un sitio más fresco."
+  - texto: "Plántulas altas, finas y dobladas a los ocho días. EC 0.7, pH 5.8, junto a una ventana oscura."
+    opciones: ["Les falta luz", "Les falta potasio", "Les sobra agua"]
+    correcta: 0
+    porque: "Se estiran buscando luz. Más fertilizante no lo arregla: acerca una lámpara."
+  - texto: "Puntas marrones en las hojas nuevas del centro. Calcio 90 ppm, EC 1.4, pH 5.9. Mucha luz y aire quieto."
+    opciones: ["Falta calcio en el agua", "El calcio no llega a la punta", "Es un hongo"]
+    correcta: 1
+    porque: "El calcio está, pero viaja con el agua que la hoja transpira. Mueve el aire o baja un poco la luz."
+  - texto: "Hojas de abajo amarillas y crecimiento lento. EC 0.5, pH 5.8, 21 °C y buena luz."
+    opciones: ["El tanque se quedó sin nutrientes", "El pH bloquea el hierro", "Hace demasiado frío"]
+    correcta: 0
+    porque: "La EC está muy por debajo de 1.2. Falta nitrógeno, y la planta lo saca de sus hojas viejas."
+fuentes:
+  - { titulo: "Cornell: manual de lechuga hidropónica", url: "https://cea.cals.cornell.edu/files/2019/06/Cornell-CEA-Lettuce-Handbook-.pdf", dato: "Calendario de 35 días, separación, EC y aire" }
+  - { titulo: "University of Kentucky: lechuga hidropónica", url: "https://ccd.uky.edu/sites/default/files/2026-02/ccd-cp-63_hydrolettuce-updated_accessible.pdf", dato: "Temperatura, luz, pH, trasplante y espigado" }
+  - { titulo: "University of Florida: lechuga en sistemas pequeños", url: "https://ask.ifas.ufl.edu/publication/HS1422", dato: "Sistemas caseros, EC y duración" }
+  - { titulo: "Penn State: recetas de solución nutritiva", url: "https://extension.psu.edu/hydroponics-systems-nutrient-solution-programs-and-recipes", dato: "Receta de hojas" }
+---
+
+### Qué variedad elegir
+
+- **Hoja suelta:** la más agradecida. Puedes cortar hojas de fuera durante semanas.
+- **Mantecosa:** cabeza blanda y hojas tiernas.
+- **Romana:** más propensa a quemarse por las puntas. Déjala para tu segundo cultivo.
+
+Si tu casa es calurosa, busca en el sobre que resista el espigado y la quemadura de puntas.
+
+### Qué sistema usar
+
+Cualquiera sirve. Para empezar, un **cubo de 20 L con cuatro lechugas**, en Kratky o con aireador. Es el montaje de la lección 14.
+
+### Qué fertilizante lleva
+
+| Receta (ppm) | N | P | K | Ca | Mg | EC estimada |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hojas (Penn State) | 150 | 31 | 210 | 90 | 24 | 1.2 |
+
+La misma de principio a fin, y la mitad para las plántulas. No subas la EC para que crezca más rápido: si todo va bien, lo que suele faltar es luz.
+
+### El calor y las puntas quemadas
+
+Son sus dos problemas típicos, y ninguno se arregla con fertilizante:
+
+- **Espigado:** con calor prolongado alarga el centro y amarga. Más fresco y a tiempo.
+- **Puntas quemadas:** crece más rápido de lo que el calcio llega a las hojas nuevas. Mueve el aire, baja la luz o cosecha antes.
+
+### Por qué los días no coinciden
+
+Cornell cosecha a los 35 días, con luz, clima y aire controlados al detalle. En casa cuenta con seis a ocho semanas. Si tarda más, mira primero la luz.
+
+### Para tener siempre
+
+Siembra unas pocas cada dos semanas en vez de todas a la vez.

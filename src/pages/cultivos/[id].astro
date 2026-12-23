@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Aviso from '../../components/Aviso.astro';
+import Pasos from '../../components/Pasos.astro';
+import Paso from '../../components/Paso.astro';
+import Flores from '../../components/Flores.astro';
+import Etapas from '../../components/Etapas.svelte';
+import Practica from '../../components/Practica.svelte';
+import { cultivos } from '../../cultivos.js';
+import { ruta, leccion, calculadora } from '../../rutas.js';
+
+export function getStaticPaths() {
+  return cultivos.map(c => ({ params: { id: c.id }, props: { c } }));
+}
+const { c } = Astro.props, d = c.data;
+const { Content } = await render(c);
+---
+<Base titulo={d.nombre} seccion="cultivos">
+<div class="les">
+  <header class="lh"><h1>{d.nombre}</h1><p>{d.resumen}</p></header>
+  <div class="wid ficha"><h3>Datos rápidos</h3><dl>{d.datos.map(x => <><dt>{x.dato}</dt><dd>{x.valor}</dd></>)}</dl></div>
+  <Etapas client:load etapas={d.etapas} />
+  <div class="wid mision"><div><h3>Calcula su fertilizante</h3><p>La calculadora se abre con la receta de este cultivo.</p></div><a class="btn go" href={calculadora(d.receta)}>Abrir la calculadora</a></div>
+  <article class="prose"><Content components={{ Aviso, Pasos, Paso, Flores }} /></article>
+  {d.casos.length > 0 && <Practica client:load casos={d.casos} />}
+  <h2>Fuentes de esta ficha</h2>
+  <ul class="src">{d.fuentes.map(f => <li><a href={f.url}>{f.titulo}</a><small>{f.dato}</small></li>)}</ul>
+  <nav class="pn" aria-label="Más"><a class="btn" href={ruta('cultivos/')}>Todas las fichas</a><a class="btn go" href={leccion('recetas')}>Repasar las recetas</a></nav>
+</div>
+</Base>

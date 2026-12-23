@@ -4,6 +4,7 @@ import Continuar from '../components/Continuar.svelte';
 import Listas from '../components/Listas.svelte';
 import D from '../dibujo.js';
 import { resumen } from '../lecciones.js';
+import { resumenCultivos } from '../cultivos.js';
 import { ruta, laboratorio } from '../rutas.js';
 ---
 <Base>
@@ -14,5 +15,5 @@ import { ruta, laboratorio } from '../rutas.js';
     else if (h === 'lecciones' || h === 'laboratorio') location.replace(`${base}${h}/`);
   </script>
   <section class="hero"><Fragment set:html={D.hero()} /><div class="in"><h1>Aprende a cultivar en agua sin mojarte las manos</h1><p>Quince lecciones cortas y un tanque virtual donde puedes equivocarte gratis: mide, dosifica, avanza el tiempo y mira qué le pasa a la planta.</p><div class="row"><Continuar client:load lecciones={resumen} /><a class="btn" href={laboratorio()}>Abrir el laboratorio</a></div></div></section>
-  <Listas client:load lecciones={resumen} />
+  <Listas client:load lecciones={resumen} cultivos={resumenCultivos} />
 </Base>

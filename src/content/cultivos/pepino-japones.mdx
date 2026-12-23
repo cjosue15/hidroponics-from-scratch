@@ -1,0 +1,153 @@
+---
+orden: 3
+nombre: "Pepino japonés King F1"
+resumen: "Trepa, bebe mucho y da fruto en dos meses. Su punto delicado: tiene flores macho y hembra, y dentro de casa quizá tengas que polinizar tú."
+receta: pepino
+datos:
+  - { dato: "Semilla", valor: "Tokita, híbrido F1" }
+  - { dato: "Crecimiento", valor: "Indeterminado: trepa sin parar" }
+  - { dato: "Flores", valor: "Monoico: macho y hembra en la misma planta" }
+  - { dato: "Tolerancia", valor: "Oídio y mildiu, según el distribuidor" }
+  - { dato: "pH", valor: "5.5 a 6.0" }
+  - { dato: "EC con fruto", valor: "2 a 3 mS/cm" }
+  - { dato: "Día", valor: "24 a 27 °C, con mucha luz" }
+  - { dato: "Noche", valor: "18 °C o más" }
+  - { dato: "Separación", valor: "30 a 45 cm entre plantas" }
+  - { dato: "Primera cosecha", valor: "50 a 70 días desde la siembra" }
+etapas:
+  - nombre: "Germinación"
+    cuando: "Días 0 a 4, más o menos"
+    ec: "Agua sola"
+    agua: "Sustrato húmedo, sin encharcar"
+    temperatura: "24 a 29 °C"
+    tareas:
+      - "Entierra la semilla de 1 a 2 cm, una por cubo."
+      - "Tapa la bandeja para que no se seque y destápala en cuanto asome."
+    guia: { nudos: 0 }
+  - nombre: "Plántula"
+    cuando: "Hasta la semana 2 o 3"
+    ec: "Alrededor de 1: media receta"
+    agua: "Poca y frecuente"
+    temperatura: "21 a 24 °C"
+    tareas:
+      - "Dale al menos 14 horas de luz al día."
+      - "Empieza con el fertilizante cuando salga la primera hoja verdadera."
+      - "Trasplanta con tres o cuatro hojas verdaderas."
+    guia: { nudos: 3 }
+  - nombre: "Guía"
+    cuando: "Semanas 3 a 5, más o menos"
+    ec: "1.5 a 2, subiendo poco a poco"
+    agua: "Desde 1 L al día por planta"
+    temperatura: "24 a 27 °C de día"
+    tareas:
+      - "Enrolla el tallo en el hilo o sujétalo con clips cada pocos días."
+      - "Quita brotes, flores y frutos de los primeros 50 a 75 cm."
+      - "Corta los zarcillos: se agarran a todo y estorban."
+    guia: { nudos: 7 }
+  - nombre: "Flor"
+    cuando: "Semanas 5 a 7, más o menos"
+    ec: "2 a 2.5"
+    agua: "Cada vez más: mide el nivel a diario"
+    temperatura: "24 a 27 °C de día; 18 °C o más de noche"
+    tareas:
+      - "Poliniza cada mañana si no entran abejas."
+      - "Corta la punta de cada brote lateral tras su segunda hoja."
+      - "Corta la punta del tallo cuando llegue al alambre."
+    guia: { nudos: 12, flores: true }
+  - nombre: "Cosecha"
+    cuando: "Desde los 50 a 70 días"
+    ec: "2 a 3"
+    agua: "4 a 8 L al día por planta"
+    temperatura: "24 a 27 °C de día; evita pasar de 35 °C"
+    tareas:
+      - "Corta tres o cuatro veces por semana."
+      - "Retira enseguida los frutos deformes o pasados: frenan a los demás."
+      - "Quita las hojas viejas de abajo para que corra el aire."
+    guia: { nudos: 12, flores: true, frutos: true }
+casos:
+  - texto: "Primera semana de flores en un King. Hay diez flores y ninguna lleva un pepinito detrás."
+    opciones: ["Falta fósforo", "Son flores macho: espera", "La planta es estéril"]
+    correcta: 1
+    porque: "Es normal que los machos salgan primero. Las hembras llegan después y se reconocen por el pepinito."
+  - texto: "Los pepinitos amarillean y caen a los pocos días. Cultivo dentro de casa, sin insectos. EC 2.2, pH 5.8, planta vigorosa."
+    opciones: ["Falta polen", "Falta nitrógeno", "El pH está alto"]
+    correcta: 0
+    porque: "La planta y el agua están bien, y nadie lleva el polen. Poliniza a mano por la mañana y compara."
+  - texto: "Planta mustia con el depósito lleno. Agua a 29 °C, raíz marrón. EC 2.1, pH 5.8."
+    opciones: ["Le falta agua", "Le faltan nutrientes", "La raíz se queda sin oxígeno"]
+    correcta: 2
+    porque: "La raíz del pepino pide más oxígeno que la del tomate, y el agua caliente guarda menos. Enfría y airea."
+  - texto: "Manchas de polvo blanco sobre las hojas. Follaje muy denso, sin ventilador. EC 2.3, pH 5.9."
+    opciones: ["Sales secas del fertilizante", "Oídio", "Falta de magnesio"]
+    correcta: 1
+    porque: "Es un hongo. Una variedad tolerante lo resiste mejor, pero no es inmune. Quita hojas viejas, mueve el aire y no te pases de nitrógeno."
+fuentes:
+  - { titulo: "Silvestre Perú: pepinillo japonés King", url: "https://silvestre.com.pe/productos/pepinillo-japones-king/", dato: "Tipo de planta, flores y tolerancias" }
+  - { titulo: "University of Florida: pepino de invernadero", url: "https://ask.ifas.ufl.edu/publication/CV268", dato: "pH, temperatura, oxígeno, poda y cosecha" }
+  - { titulo: "University of Alaska: pepino de invernadero", url: "https://www.uaf.edu/ces/publications/database/gardening/growing-cucumbers-greenhouses.php", dato: "Siembra, agua, receta suave, poda y polinización a mano" }
+  - { titulo: "Penn State: polinización del pepino", url: "https://extension.psu.edu/cucumber-pollination", dato: "Señales de falta de polen" }
+  - { titulo: "Greenhouse Grower: pepino hidropónico", url: "https://www.greenhousegrower.com/production/everything-you-need-to-know-about-hydroponic-cucumber-production/", dato: "EC, potasio y zarcillos" }
+  - { titulo: "University of Arizona: nutrición en invernadero", url: "https://www.ceac.arizona.edu/sites/default/files/Ch10.pdf", dato: "Receta de planta establecida" }
+  - { titulo: "Tokita Seed America: pepinos", url: "https://www.tokitaseed.us/cucumbers", dato: "Largo de otros pepinos japoneses de la marca" }
+---
+
+### Qué dice tu sobre
+
+- **F1:** es un híbrido. Si guardas semillas de sus frutos, las plantas hijas no saldrán iguales.
+- **Germinación mínima del 85 %:** siembra de más. Con 6 semillas tendrás al menos 4 plantas en unas 95 de cada 100 siembras.
+- **Thiram Treated:** la semilla lleva un fungicida.
+
+<Aviso>**No es semilla para comer.** Usa guantes, lávate las manos después y guárdala lejos de niños y animales. No la remojes en recipientes de cocina.</Aviso>
+
+No encontramos una ficha técnica de King publicada por Tokita. Lo específico de la variedad viene de su distribuidor en Perú. Temperaturas, riego y poda salen de guías generales de pepino: ajústalos a lo que veas.
+
+### Qué sistema usar
+
+Lo más cómodo es una **maceta con perlita o fibra de coco y riego por goteo**, de 20 a 30 L de sustrato para una o dos plantas. Sujeta la planta desde arriba con un hilo.
+
+Un cubo de 20 L sin recarga se queda corto: una planta adulta bebe de 4 a 8 L al día y lo vaciaría en 3 a 5 días. En canales NFT, la raíz crece tanto que puede quedarse sin oxígeno.
+
+### Qué fertilizante lleva
+
+| Receta (ppm) | N | P | K | Ca | Mg | EC estimada |
+| --- | --- | --- | --- | --- | --- | --- |
+| Suave (Alaska) | 168 | 36 | 200 | 148 | 25 | 1.5 |
+| Planta establecida (Arizona) | 230 | 40 | 315 | 175 | 42 | 2.0 |
+
+Nuestra propuesta: media receta para la plántula, la suave mientras trepa y la completa cuando cuaje el fruto. Las guías solo dicen que empieces bajo y subas; el reparto por etapas es del curso.
+
+Con fruto, vigila el **potasio**: puede llegar a ser un 50 % mayor que el nitrógeno. Si la EC sube y el nivel baja, la planta bebe más de lo que come: rellena con agua sola.
+
+### Macho, hembra y polen
+
+<Flores />
+
+En un pepino monoico, el polen tiene que pasar de la flor macho a la hembra. Al aire libre lo hacen las abejas. En un interior o un invernadero cerrado, hazlo tú:
+
+1. Por la mañana, busca una flor macho recién abierta y córtala.
+2. Quítale los pétalos para dejar el polen a la vista.
+3. Toca con ella el centro de cada flor hembra abierta. También sirve un pincel suave.
+4. Repite a diario: cada flor dura abierta un solo día.
+
+**Comprueba si King lo necesita.** Hay pepinos que cuajan sin polen, y esos salen con semillas y deformes si los polinizas. La ficha de King no lo aclara. Marca con un hilo tres hembras polinizadas y tapa otras tres con una bolsita de tela antes de que abran. A los diez días sabrás qué hacer con el resto.
+
+### Poda, paso a paso
+
+La guía de Alaska recomienda este sistema para los pepinos con semilla:
+
+<Pasos>
+<Paso titulo="Abajo, nada">Deja limpios los primeros 50 a 75 cm del tallo: sin brotes, flores ni frutos. La planta gasta esa energía en crecer.</Paso>
+<Paso titulo="En los lados, dos hojas">Más arriba, deja salir los brotes laterales y corta su punta después de la segunda hoja.</Paso>
+<Paso titulo="Arriba, corta">Cuando el tallo llegue al alambre, entre 1.8 y 2.4 m, corta la punta.</Paso>
+<Paso titulo="Después, renueva">Al terminar la cosecha del tallo principal, deja crecer un brote que lo sustituya.</Paso>
+</Pasos>
+
+Usa tijeras limpias y no quites muchas hojas de una vez.
+
+### Cuándo cortar
+
+El fruto suele estar listo de 11 a 14 días después de abrir la flor. Córtalo firme, verde y de grosor parejo, antes de que amarillee la punta.
+
+El sobre no indica el largo. Otros pepinos japoneses de Tokita se cortan con 20 a 23 cm: empieza por ahí y ajusta a tu gusto.
+
+Guárdalos a unos 13 °C, lejos de tomates, manzanas y melones, que los hacen amarillear. Por debajo de 10 °C se estropean antes.
