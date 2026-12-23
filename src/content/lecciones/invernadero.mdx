@@ -1,0 +1,170 @@
+---
+orden: 19
+titulo: "Un invernadero que respira"
+resumen: "Techo que protege, lados de malla y una salida arriba. Aprende cuánto abrir, cuándo dar sombra y qué hacer con la humedad antes de construirlo."
+minutos: 18
+experimento: invernadero
+preguntas:
+  - pregunta: "Tu invernadero tiene una gran abertura en el techo y solo una rendija abajo. ¿Qué pasa a mediodía?"
+    opciones:
+      - "El aire caliente sale solo y se enfría"
+      - "Sale poco aire, porque casi no puede entrar"
+      - "Da igual: solo cuenta la abertura del techo"
+    correcta: 1
+    porque: "El aire que sale tiene que reponerse. Manda la abertura más pequeña."
+  - pregunta: "Fuera hay 28 °C. ¿Hasta dónde puede bajar la temperatura solo ventilando?"
+    opciones:
+      - "Hasta unos 20 °C"
+      - "Hasta unos 24 °C"
+      - "Como mucho, cerca de 28 °C"
+    correcta: 2
+    porque: "Ventilar cambia el aire de dentro por el de fuera. No lo enfría más que la calle."
+  - pregunta: "Madrugada de agosto en Lima, con garúa y un 95 % de humedad fuera. Las hojas se mojan. ¿Qué ayuda más?"
+    opciones:
+      - "Mover el aire entre las plantas"
+      - "Cerrar todo"
+      - "Rociar agua"
+    correcta: 0
+    porque: "El aire de fuera ya viene cargado de agua. Moverlo evita que la hoja se enfríe más que el aire y se moje."
+  - pregunta: "Compras una malla de sombra del 50 %. ¿Cuánto calor del sol quita, más o menos?"
+    opciones:
+      - "El 50 %"
+      - "Alrededor del 25 %"
+      - "El 75 %"
+    correcta: 1
+    porque: "El porcentaje de la etiqueta mide la luz. En los ensayos, la reducción de energía fue cerca de la mitad."
+---
+import { cultivo, leccion } from '../../rutas.js';
+
+### Para qué cubrir
+
+La hidroponía no necesita un invernadero. Se cubre para resolver un problema concreto:
+
+| Problema | Qué lo resuelve |
+| --- | --- |
+| Lluvia o garúa sobre las hojas y en la solución | Techo de plástico |
+| Insectos | Malla fina en todas las aberturas |
+| Demasiado sol | Malla de sombra |
+| Noches frías | Lados de plástico que se cierran |
+
+Aquí usamos un **invernadero ventilado**: techo de plástico, lados de malla y una salida arriba. Si solo te preocupan los insectos y el sol, puede bastarte una **casa malla**, sin plástico. Es más fresca y barata, pero la garúa moja las plantas.
+
+**No lo hagas hermético.** Al sol, el aire encerrado se calienta enseguida.
+
+### Cómo circula el aire
+
+El aire fresco entra por los lados, se calienta, sube y sale por arriba. Es el **efecto chimenea**, y no gasta electricidad.
+
+Pero no confíes solo en él: en los días más calurosos casi desaparece, porque dentro y fuera hay temperaturas parecidas. **El viento hace la mayor parte del trabajo.** Una brisa de 3 a 5 km/h da el 80 % o más de la ventilación posible.
+
+- **Busca el viento.** Mira de dónde sopla en tu azotea o patio durante varios días, a mediodía.
+- **Ponle delante un lado largo**, sin muros ni cajas que lo tapen.
+- **Abre la salida del techo hacia el lado contrario** al viento. Así el viento succiona el aire caliente en vez de empujarlo hacia dentro.
+
+### Cuánto abrir
+
+Las guías no dan una sola cifra. La Universidad de Connecticut recomienda que los lados sumen del 15 al 20 % de la superficie del suelo, y el techo, otro tanto. El INIA de Chile pide un 25 % en total, y **hasta el 85 % si hay malla fina**.
+
+```text
+suelo: 2 × 3 m = 6 m²
+sin malla:        6 × 0.25 = 1.5 m²
+con malla fina:   6 × 0.85 = 5.1 m²
+dos lados de 3 m, abiertos 1.6 m de alto = 9.6 m²  → sobra margen
+```
+
+Por eso los **dos lados largos van casi enteros de malla**. Una rendija abajo, como en muchos dibujos, no alcanza.
+
+¿Tanto frena la malla? Depende del tejido y del sistema. Connecticut da de un 25 a un 45 % menos de aire en mallas contra pulgón, mosca blanca y trips, y avisa de que sin extractores hace falta más superficie. Con ventilación natural, el INIA calcula cerca del 60 %. La abertura para cada insecto está en <a href={leccion('plagas')}>¿Plaga, enfermedad o carencia?</a>.
+
+### El diseño de esta lección
+
+- **Medidas:** 2 × 3 m, con 2 m de alto en los lados y 2.5 m en la parte más alta.
+- **Lados largos:** malla fina, con un zócalo bajo para que no entre tierra. Añade un plástico enrollable solo si tus noches son frías.
+- **Techo:** polietileno para invernadero con protección UV. Dura de 1 a 4 temporadas; el plástico común se rompe antes.
+- **Salida:** una franja de unos 50 cm a lo largo del techo, también con malla. El techo de un lado se monta sobre el otro para que no entre la garúa.
+- **Puerta:** con malla y que cierre bien.
+- **Pendiente:** suficiente para que el agua corra hacia los bordes y no gotee dentro.
+
+**Si puedes, hazlo más alto.** El INIA recomienda 2.5 m en los lados y 4 m arriba, porque el calor se queda lejos de las plantas. En casa no siempre cabe: compénsalo con más malla y sombra. El cherry y el pepino también necesitan altura para el hilo.
+
+<Aviso>**El viento puede levantarlo.** Un techo de plástico funciona como una vela, sobre todo en una azotea. Esta lección no calcula la estructura: consulta el anclaje y el peso con alguien que sepa, y comprueba si necesitas permiso.</Aviso>
+
+### Si hace calor
+
+Sigue este orden, de lo más barato a lo más caro:
+
+1. **Abre más.** Es gratis y es lo que más cambia.
+2. **Da sombra por fuera.** Una malla del 50 % quita cerca del 25 % del calor del sol, no la mitad. Por fuera funciona mejor que por dentro, y la blanca o reflectante calienta menos que la negra.
+3. **Saca aire con un ventilador** cuando no hay viento. La regla es una renovación por minuto: aquí, 13.5 m³ por minuto, unos **800 m³ por hora**. Ponlo en un extremo y deja que el aire entre por el otro.
+4. **Enfría con agua** solo en clima seco. Funciona porque el agua se evapora; si el aire ya está húmedo, casi no lo hace y además sube la humedad.
+
+**Ventilar no enfría más que la calle.** Si fuera hay 30 °C, dentro habrá 30 o más. Entonces te queda la sombra y elegir cultivos que lo aguanten. La lechuga sufre antes que el <a href={cultivo('tomate-cherry')}>cherry</a> o el <a href={cultivo('pepino-japones')}>pepino</a>.
+
+Vigila también el **depósito**: a pleno sol, el agua se calienta y pierde oxígeno. Ponlo a la sombra.
+
+### Si hay humedad
+
+El aire caliente guarda más agua que el frío. De noche se enfría, el agua ya no cabe y se vuelve gotas en el techo y en las hojas. Eso es la **condensación**, y es lo que necesitan hongos como el mildiu.
+
+**Ventilar y mover el aire no son lo mismo:**
+
+| | Qué hace | Cuándo sirve |
+| --- | --- | --- |
+| Ventilar | Cambia el aire de dentro por el de fuera | Calor, y humedad si fuera está más seco |
+| Mover el aire | Hace circular el mismo aire | Hojas mojadas, rincones quietos y flores de tomate |
+
+- **No cierres del todo de noche.** Las plantas siguen soltando agua.
+- **Deja un ventilador suave** entre las plantas, sobre todo de madrugada.
+- **Separa las plantas.** Entre hojas apretadas puede haber de un 20 a un 40 % más de humedad que encima.
+- **Riega temprano** y no mojes el follaje.
+
+Si fuera también hay mucha humedad, abrir evita que se acumule más, pero no seca. Por eso importa tanto mover el aire.
+
+Verás a veces la sigla **VPD**: mide cuánta agua más cabe en el aire, y por tanto cuánto «tira» de la planta. Es útil, pero aquí te basta con un termómetro y un medidor de humedad.
+
+### Verano e invierno en Lima
+
+| | Febrero | Agosto |
+| --- | --- | --- |
+| Temperatura, mínima y máxima | 21 y 28 °C | 15 y 19 °C |
+| Humedad media | 82 % | 84 % |
+| Horas de sol al mes | Unas 166 | Unas 29 |
+| Problema principal | Calor a mediodía | Humedad y poca luz |
+| Qué haces | Todo abierto y sombra por fuera | Quita la sombra y mueve el aire |
+
+Son promedios del aeropuerto; no pudimos contrastarlos con SENAMHI. Tu distrito puede ser distinto: hacia el este hay más sol y noches más frías.
+
+- **En verano,** la sombra se pone cuando dentro se pasa de unos 30 °C, y se quita cuando baja el calor.
+- **En invierno,** toda la luz cuenta. Limpia el plástico, que acumula polvo, y plantéate una lámpara si las hojas se estiran.
+- **Con la garúa,** el techo mantiene secas las hojas. Cae muy poca agua, pero moja durante horas.
+
+### Si no estás en la costa
+
+- **Sierra:** el sol es fuerte y las noches son frías. Pon lados enrollables: abiertos de día, casi cerrados de noche. Como el aire es más seco, enfriar con agua sí puede funcionar.
+- **Selva:** calor, lluvia y humedad a la vez. Techo de plástico amplio, lados siempre abiertos y la mayor altura posible.
+
+Son orientaciones del curso. Decide con lo que midas.
+
+### Mide antes de construir
+
+Durante una semana, deja en el sitio un termómetro con medidor de humedad que guarde la máxima y la mínima. Ponlo a la sombra y anota:
+
+- Temperatura a mediodía y al amanecer.
+- Humedad al amanecer.
+- De dónde viene el viento y a qué horas hay calma.
+- Cuántas horas da el sol directo.
+
+Con eso ya puedes decidir si necesitas techo, sombra o solo malla.
+
+### La rutina diaria
+
+| Momento | Qué miras | Qué haces |
+| --- | --- | --- |
+| Amanecer | ¿Hay gotas en el techo o en las hojas? | Mueve más aire la noche siguiente |
+| Mediodía | ¿Cuánto más calor hace dentro que fuera? | Si son más de 4 o 5 °C, abre o da sombra |
+| Atardecer | ¿Quedó algo cerrado? | Deja aberturas y enciende el ventilador suave |
+| Cada mes | Malla y plástico con polvo | Lava la malla con agua, de dentro hacia fuera |
+
+El límite de 4 a 5 °C es propuesta del curso.
+
+Como la malla deja fuera a las abejas, tendrás que ayudar tú a las flores: está en la ficha de cada cultivo. Para cualquier ventilador, sigue las normas de electricidad de <a href={leccion('circuito')}>Construye un circuito con bomba</a>.

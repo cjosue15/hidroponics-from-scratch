@@ -75,3 +75,43 @@ _Avoid_: Cubo, balde a secas
 **Balde con sustrato**:
 Un recipiente lleno de perlita u otro sustrato, regado por goteo y con drenaje, para pepino o tomate. También se conoce como balde holandés.
 _Avoid_: Maceta, balde a secas
+
+### Riego del balde con sustrato
+
+**Gotero**:
+La pieza que entrega la solución a cada planta, poco a poco.
+_Avoid_: Emisor, goteador
+
+**Agujero de salida**:
+El hueco lateral por donde el balde con sustrato suelta la solución que sobra.
+_Avoid_: Drenaje, desagüe
+
+**Drenaje**:
+La solución que sale del balde con sustrato después de regar. Su volumen y su EC dicen cómo ajustar el riego.
+_Avoid_: Lixiviado, usar «drenaje» para el agujero
+
+**Lavado**:
+Regar con agua sola para sacar las sales acumuladas en el sustrato.
+_Avoid_: Enjuague, purga
+
+### Invernadero
+
+**Invernadero ventilado**:
+Una estructura cubierta con entradas de aire abajo y una salida arriba, protegidas con malla contra insectos.
+_Avoid_: Invernadero cerrado, invernadero hermético
+
+**Casa malla**:
+Una estructura cubierta solo con malla, sin techo de plástico. No protege de la lluvia ni de la garúa.
+_Avoid_: Invernadero de malla, vivero
+
+**Ventilar**:
+Cambiar el aire de dentro por aire de fuera.
+_Avoid_: Usarlo para un ventilador que solo mueve el aire
+
+**Mover el aire**:
+Hacer circular el aire de dentro con un ventilador, sin renovarlo.
+_Avoid_: Ventilar
+
+**Condensación**:
+El agua del aire que se vuelve gotas al tocar una hoja o un techo más fríos.
+_Avoid_: Sudor, rocío

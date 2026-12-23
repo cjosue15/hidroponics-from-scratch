@@ -62,7 +62,7 @@ export const CASOS = [
     medida: [['Quitar todas las hojas dañadas', 'Diluir con agua sola', 'Añadir potasio'], 1, 'Baja la EC a su rango y riega hasta que drene para arrastrar la costra. Los bordes secos no se recuperan.', 'Eso no baja la cantidad de sales.'],
   },
   {
-    texto: 'Pepino en un invernadero cerrado, con manchas amarillas en las hojas. Por la mañana gotea el techo.',
+    texto: 'Pepino en un invernadero que se cierra de noche, con manchas amarillas en las hojas. Por la mañana gotea el techo.',
     aspecto: { old: '#c9bd4e' },
     hallazgos: {
       enves: ['Pelusa gris violácea justo debajo de cada mancha. Los nervios la cortan en ángulos.', 'mildiu'],

@@ -140,6 +140,11 @@ dl{margin:0;display:grid;grid-template-columns:fit-content(48%) minmax(0,1fr);ga
 /* siembra */
 .prose .germ{grid-column:2}.germ .seg{margin-bottom:20px}.germ .case{align-items:start}.fase{margin-top:16px;min-height:168px}.fase+p{margin-top:16px}.fase p{margin-bottom:12px}
 .medidas{margin-top:16px}.corte{padding-top:24px;border-top:1px solid var(--line)}.veredicto{margin:16px 0;min-height:104px}
+/* balde con sustrato */
+.riego .seg{margin:0 0 8px}.riego .veredicto{min-height:128px}.riego .veredicto p{margin-bottom:8px}.sub.corte{margin-top:32px}
+@media(max-width:680px){.taller .riego .seg{display:flex}.riego .seg button{padding-inline:8px}}
+/* invernadero */
+.riego .par{margin:12px 0}.riego .par .seg{margin:4px 0 0}.riego .par>span{font-size:14px;line-height:20px;color:var(--sec)}
 /* laboratorio */
 .labs{padding-top:24px}.labs:last-child{padding-bottom:80px}
 .mis{padding-block:20px;border-bottom:1px solid var(--line)}.mis .in{display:grid;grid-template-columns:272px minmax(0,1fr);gap:16px 32px;align-items:start}

@@ -22,7 +22,7 @@ export const SISTEMAS = [
   ['dwc', 'Agua profunda (DWC)', 'Raíces sumergidas con un aireador burbujeando.', 'Fácil', 'Horas de margen sin aire', 'Lechuga, albahaca'],
   ['nft', 'Película (NFT)', 'Una lámina fina de agua corre por un canal inclinado.', 'Media', 'Minutos u horas sin bomba', 'Hojas verdes'],
   ['flujo', 'Inundación y drenaje', 'Una bandeja se llena y se vacía varias veces al día.', 'Media', 'El sustrato guarda agua un rato', 'Casi todo'],
-  ['goteo', 'Goteo', 'Un gotero riega cada maceta con sustrato.', 'Media', 'El sustrato guarda agua; se atascan goteros', 'Tomate, fresa, pepino'],
+  ['goteo', 'Goteo', 'Un gotero riega cada balde con sustrato.', 'Media', 'El sustrato guarda agua; se atascan goteros', 'Tomate, fresa, pepino'],
   ['aero', 'Aeroponía', 'Raíces al aire, rociadas con niebla fina.', 'Difícil', 'Minutos sin bomba', 'Expertos'],
 ];
 
@@ -50,6 +50,22 @@ export const MATERIALES = [
   ['Abrazaderas, juntas pasamuros y cinta de teflón', 'Una abrazadera por unión.'],
   ['Interruptor de nivel y enchufe con diferencial de 30 mA', 'Protegen la bomba y a ti.'],
   ['Jarra medidora, papel de cocina y cronómetro', 'Para probar fugas y caudal.'],
+];
+
+export const BALDE = [
+  ['2 baldes de 20 L, opacos', 'Limpios y aptos para alimentos. Uno por planta.'],
+  ['Unos 40 L de perlita hortícola', 'De grano medio o grueso. Sirve también la fibra de coco, con menos riegos.'],
+  ['2 codos o conexiones pasamuros con junta', 'Para el agujero de salida.'],
+  ['Malla fina', 'Tapa la salida por dentro para que no escape la perlita.'],
+  ['Depósito opaco de 40 L con tapa', 'Solo para este cultivo.'],
+  ['Bomba sumergible y filtro fino', 'Filtro de malla 200 (en la caja, «200 mesh»), donde puedas limpiarlo fácil.'],
+  ['Manguera opaca con tapón al final', 'El tapón se abre para purgar la línea.'],
+  ['3 goteros iguales de 4 L/h con estaca', 'Uno por balde y otro para la jarra. Paso interior de 1.3 mm o más.'],
+  ['Temporizador digital', 'Que permita más de 12 riegos al día, de pocos minutos.'],
+  ['2 recipientes y una jarra con medidas', 'Para recoger y medir el drenaje.'],
+  ['Hilo, clips y un soporte firme arriba', 'Una planta con fruto pesa varios kilos.'],
+  ['Medidores de EC y de pH', 'Los mismos que ya usas.'],
+  ['Mascarilla y gafas', 'Para verter la perlita seca.'],
 ];
 
 export const FUENTES = [
@@ -87,4 +103,18 @@ export const FUENTES = [
   ['University of Minnesota: virus del tomate', 'https://extension.umn.edu/disease-management/tomato-viruses', 'Por qué se retira la planta'],
   ['AHDB: evitar la entrada de plagas', 'https://archive.ahdb.org.uk/knowledge-library/minimising-re-entry-pathogens-pests-weeds-ornamentals-nurseries', 'Cuarentena de plantas nuevas'],
   ['SENASA: período de carencia', 'https://www.gob.pe/institucion/senasa/noticias/1111722-senasa-capacita-a-productores-en-practicas-adecuadas-para-cosechar-alimentos-sin-residuos-de-plaguicidas', 'Días entre aplicar y cosechar'],
+  ['University of Florida: agua y nutrientes en hidroponía de invernadero', 'https://ask.ifas.ufl.edu/publication/HS1274', 'Riegos al día, drenaje y EC que sale'],
+  ['University of Florida: tomate y pepino en perlita', 'https://ask.ifas.ufl.edu/publication/HS169', 'Trasplante, goteros, drenaje de cada cultivo y reutilización'],
+  ['University of Florida: riego de hortalizas de invernadero', 'https://ask.ifas.ufl.edu/publication/CV264', 'Tamaño del gotero y límites de EC'],
+  ['CropKing: sistema de baldes para aficionados', 'https://www.cropking.com/blog/hobby-dutch-bucket-plant-production-system', 'Dos plantas por balde, horario y goteros'],
+  ['CropKing: hidroponía en balde holandés', 'https://www.cropking.com/blog/dutch-bucket-hydroponics', 'Reserva del fondo y por qué no recircular'],
+  ['CropKing: tomates en perlita', 'https://cropking.com/blog/tomatoes-perlite', 'Volumen de perlita y años de uso'],
+  ['Oregon State University: baldes', 'https://extension.oregonstate.edu/catalog/pub/em-9456-hydro-hints-buckets', 'Malla y salida elevada'],
+  ['SARE: hidroponía para tomate', 'https://projects.sare.org/media/pdf/t/o/m/tomato-hydroponics.pdf', 'Baldes con recirculación'],
+  ['University of Connecticut: ventilación natural', 'https://ipm.cahnr.uconn.edu/natural-ventilation-in-greenhouses', 'Aberturas, viento y efecto chimenea'],
+  ['University of Connecticut: reducir la humedad', 'https://ipm.cahnr.uconn.edu/reduce-greenhouse-humidity/', 'Condensación de noche y ventiladores interiores'],
+  ['University of Connecticut: sombra para el verano', 'https://ipm.cahnr.uconn.edu/shade-for-summer-cooling', 'Calor real que quita la sombra, color y posición'],
+  ['Alabama Extension: ambiente del invernadero', 'https://www.aces.edu/blog/topics/crop-production/controlling-the-greenhouse-environment-for-vegetable-crops/', 'Renovación del aire, altura y enfriamiento con agua'],
+  ['INIA Chile: invernaderos en hidroponía', 'https://www.portalfruticola.com/noticias/2022/05/25/invernaderos-en-hidroponia-funcionalidad-y-diseno/', 'Aberturas con y sin malla, altura y duración del plástico'],
+  ['Wikipedia: clima de Lima', 'https://en.wikipedia.org/wiki/Lima', 'Promedios del aeropuerto; no pudimos contrastarlos con SENAMHI'],
 ];

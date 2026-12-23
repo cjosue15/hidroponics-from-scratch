@@ -1,9 +1,9 @@
 // Progreso guardado en el navegador. La clave y el formato son los de la primera versión del curso.
 const KEY = 'hidroponia-v1';
-const vacio = () => ({ quiz: {}, done: {}, mat: {}, cir: {}, sim: null });
+const vacio = () => ({ quiz: {}, done: {}, mat: {}, cir: {}, bal: {}, sim: null });
 let memoria = null;   // respaldo si el navegador no deja guardar
 
-export const progreso = $state({ quiz: {}, done: {}, mat: {}, cir: {} });
+export const progreso = $state({ quiz: {}, done: {}, mat: {}, cir: {}, bal: {} });
 const mostrar = d => { for (const k in progreso) progreso[k] = d[k]; };
 
 export function leer() {

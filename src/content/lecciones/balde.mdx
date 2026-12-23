@@ -1,0 +1,187 @@
+---
+orden: 18
+titulo: "Pepino y tomate en balde"
+resumen: "Un balde lleno de perlita, un gotero y un agujero por donde sale lo que sobra. Aprende a montarlo y a decidir el riego leyendo ese sobrante."
+minutos: 20
+experimento: balde
+preguntas:
+  - pregunta: "Entraron 2 L en un balde y salieron 100 ml. ¿Qué haces?"
+    opciones:
+      - "Regar un poco más: sale solo el 5 %"
+      - "Regar menos: no debería salir nada"
+      - "Subir la EC del depósito"
+    correcta: 0
+    porque: "Conviene que salga del 10 al 20 %. Con menos, las sales se quedan en la perlita y se acumulan."
+  - pregunta: "Entra con EC 1.8 y sale con 2.1. El volumen es correcto. ¿Qué significa?"
+    opciones:
+      - "Hay que lavar hoy mismo"
+      - "Es normal: la planta bebe más agua que sales"
+      - "Falta fertilizante"
+    correcta: 1
+    porque: "Que salga algo más alta es lo esperado. Preocúpate si la diferencia llega a 1 punto o crece semana tras semana."
+  - pregunta: "Dos baldes con el mismo riego. Uno drena bien y el otro, casi nada. ¿Por dónde empiezas?"
+    opciones:
+      - "Alargo todos los riegos"
+      - "Bajo la EC"
+      - "Mido lo que entrega su gotero"
+    correcta: 2
+    porque: "Si cambias el horario, el balde sano recibirá de más. Primero descarta que el gotero esté atascado."
+  - pregunta: "Tu temporizador solo permite un riego de 24 minutos al día. En perlita, ¿equivale a 12 riegos de 2 minutos?"
+    opciones:
+      - "Sí, es la misma agua"
+      - "No, la perlita guarda poca y el resto se escapa"
+      - "Sí, si riegas de noche"
+    correcta: 1
+    porque: "El balde retiene lo que cabe y suelta el resto. Horas después, la planta ya no tiene de dónde beber."
+---
+import { cultivo, leccion, calculadora } from '../../rutas.js';
+
+### Por qué un balde con sustrato
+
+El pepino y el tomate viven meses, pesan y hacen mucha raíz. En un tubo de 3 pulgadas la raíz no cabe, y en un **balde con solución** la planta adulta vacía el depósito en pocos días.
+
+En un **balde con sustrato**, la perlita sostiene la planta y guarda algo de agua y mucho aire. Un gotero riega arriba y lo que sobra sale por un agujero cerca del fondo. Si quieres buscar más, se conoce como **balde holandés**.
+
+Sigue siendo hidroponía: la perlita no alimenta. Toda la comida llega disuelta en el agua.
+
+### El montaje de esta lección
+
+- **Dos baldes de 20 L**, con una planta en cada uno.
+- **El mismo cultivo en los dos.** Así comparten receta y puedes comparar uno con otro.
+- **Un depósito propio de 40 L.** No uses el de la lechuga: pide una EC más baja.
+- **El drenaje se recoge aparte** y no vuelve al depósito.
+
+¿Por qué una sola planta por balde? Los productores suelen poner dos en unos 14 L de perlita, porque riegan muy seguido y lo vigilan a diario. Con más perlita por planta tienes más margen si un riego falla.
+
+Si cultivas cherry y pepino a la vez, usa un depósito para cada uno.
+
+### Prepara el balde
+
+1. **Marca el agujero de salida** en el lateral, a unos **3 cm del fondo**. La medida es propuesta del curso.
+2. **Haz el agujero** a la medida de tu conexión y ponle su junta. Prueba con agua que no gotee por los bordes.
+3. **Tapa la salida por dentro** con malla fina, para que no escape la perlita.
+4. **Levanta el balde** sobre una base firme. El drenaje tiene que caer en un recipiente, y el balde nunca debe quedar sentado en él.
+5. **Humedece la perlita** dentro del saco antes de verterla.
+6. **Llena** hasta unos 3 cm del borde y riega con agua sola hasta que salga clara por el agujero.
+
+El agua que queda por debajo del agujero es una pequeña reserva si se va la luz. No la hagas más honda: le quitarías aire a la raíz.
+
+<Aviso>**El polvo de la perlita irrita.** Ponte mascarilla y gafas, y trabaja en un sitio ventilado. Mojada, casi no suelta polvo.</Aviso>
+
+### Pasa la plántula
+
+Llega aquí desde su vaso de 8 a 10 cm, como viste en <a href={leccion('semillero')}>Del semillero al sistema</a>. Hazlo con la luz baja.
+
+1. **Moja la perlita** el día anterior y riega el vaso un rato antes.
+2. **Abre un hueco** del tamaño del cepellón, que es la raíz con su sustrato.
+3. **Saca la planta entera**, sin sacudir la raíz.
+4. **Entierra el cepellón por completo** y cúbrelo con una capa fina de perlita. Si asoma, la perlita le roba la humedad y se seca.
+5. **Pon el gotero justo al lado** del cepellón y riega enseguida.
+6. **Aparta el gotero** unos 5 cm del tallo a las dos o tres semanas, cuando la raíz ya se haya extendido.
+
+### Cuánto y cada cuánto regar
+
+La perlita guarda poca agua. Por eso se riega **poco y muchas veces**, y no mucho de una vez.
+
+| Momento | Riegos al día | Cuánto |
+| --- | --- | --- |
+| Recién pasada | Al menos 3 | Lo justo para mojar el cepellón y su alrededor |
+| Creciendo | Sube poco a poco | Hasta que salga drenaje en cada riego |
+| Cherry con fruto | 12 o más | De 1 a 2 L al día por planta |
+| Pepino con fruto | 12 o más | De 2 a 2.5 L según una guía; hasta 4 u 8 L según otra |
+
+Las dos cifras del pepino vienen de sitios con clima y manejo distintos. **Empieza por la baja y deja que el drenaje decida.**
+
+- **Primer riego:** entre una y tres horas después de amanecer: antes en verano, más tarde con frío.
+- **Último riego:** hora y media o dos horas antes de que anochezca.
+- **De noche:** normalmente no hace falta, porque la planta casi no bebe.
+- **Con lámpara:** cuenta desde que se enciende hasta que se apaga.
+
+Para pasar de litros a minutos necesitas saber cuánto da tu gotero:
+
+```text
+cherry con fruto: bebe 1.4 L, más el drenaje → riego 1.6 L al día
+1.6 L ÷ 12 riegos = 133 ml por riego
+gotero de 4 L/h   = 67 ml por minuto
+133 ÷ 67          = 2 minutos por riego
+```
+
+Muchos temporizadores mecánicos solo permiten tramos de 15 minutos. Aquí necesitas uno **digital**, que programe riegos de 1 o 2 minutos.
+
+### Lee el drenaje
+
+El drenaje te cuenta lo que pasa dentro del balde. Mídelo **a la misma hora, cada día** al principio y cada pocos días cuando el riego sea estable.
+
+1. **Mide lo que entra.** Pon un gotero igual que los otros en una jarra, a la misma altura que los de los baldes.
+2. **Mide lo que sale** de cada balde en el mismo día.
+3. **Divide:** lo que sale entre lo que entra. Si entran 1.6 L y salen 0.2 L, es un 12.5 %.
+4. **Mide la EC y el pH** de los dos, y apúntalos.
+
+**Primero mira el volumen.** Busca del 10 al 15 % en tomate y cerca del 20 % en pepino, que tolera peor las sales. Si sale menos, riega más; si pasa del 20 %, riega menos.
+
+**Después mira la EC:**
+
+| EC que sale, frente a la que entra | Qué haces |
+| --- | --- |
+| Más de 1 punto por debajo | Entra poca comida: revisa la mezcla |
+| Parecida, o hasta 0.5 más | Sigue igual |
+| De 0.5 a 1 más | Vigila y riega más seguido |
+| De 1 a 3 más | Riega algo más y baja la EC del depósito |
+| 3 o más | Haz un lavado |
+
+Los cortes de 1 y de 3 puntos vienen de la Universidad de Florida. El de 0.5 y las acciones intermedias son propuesta del curso.
+
+**El pH** sirve para ver la tendencia. No encontramos un límite publicado para el drenaje: corrige el depósito al rango de tu cultivo y desconfía si el que sale se aleja cada semana más.
+
+### Cómo hacer un lavado
+
+1. **Riega con agua sola**, con el pH corregido, hasta que la EC que sale baje cerca de la de entrada habitual.
+2. **Tira esa agua.** Lleva muchas sales.
+3. **Vuelve a la solución** ese mismo día, igual o algo más suave. El agua sola durante días deja a la planta sin comida.
+4. **Busca la causa:** casi siempre es poco drenaje o una solución demasiado fuerte.
+
+### Goteros atascados
+
+Es el fallo más común de este sistema, y en perlita se nota pronto. Los atascan las sales secas, la cal, las algas y la suciedad.
+
+- **Filtra** antes de la línea, con un filtro fino de malla 200 («200 mesh»), y límpialo cada semana.
+- **Usa goteros de paso ancho**, de 1.3 mm o más.
+- **Purga:** abre el tapón del final de la línea una vez por semana y deja correr el agua.
+- **Evita la luz:** manguera, filtro y depósito opacos.
+- **Pon la punta a la vista**, en su estaca, por encima de la perlita.
+
+**Compruébalos cada semana.** Pon cada gotero en un vaso durante un minuto y compara. Si uno se aleja más de un 10 o 15 % de los demás, límpialo o cámbialo. Otra pista rápida: un balde que pesa menos que su vecino.
+
+### ¿Tirar el drenaje o reutilizarlo?
+
+**Aquí no vuelve al depósito.** Si una planta tiene la raíz enferma, el agua lleva la enfermedad a la otra. Además, vuelve con otra EC y otro pH, y tendrías que corregirla cada vez.
+
+Aprovéchalo en plantas de jardín, repartido y sin pasarte. No lo viertas en una acequia ni en un río: lleva fertilizante.
+
+También se puede **recircular**, y hay sistemas de baldes pensados para eso. Ahorra agua y fertilizante, pero exige medir y corregir más, y muchos productores la desinfectan antes. Déjalo para cuando ya domines el riego.
+
+### Cuelga el hilo desde el primer día
+
+1. **Fija arriba** un alambre o una barra firme, entre 1.8 y 2.4 m. No lo cuelgues del balde.
+2. **Baja un hilo** por planta y sujétalo al tallo con un clip, sin apretar.
+3. **Enrolla el tallo** en el hilo cada pocos días, siempre hacia el mismo lado.
+4. **Deja hilo de sobra arriba** si es un cherry: cuando llegue al alambre, tendrás que bajarlo.
+
+La poda y las flores cambian en cada cultivo. Sigue la ficha del <a href={cultivo('tomate-cherry')}>tomate cherry</a> o la del <a href={cultivo('pepino-japones')}>pepino japonés</a>. Para la mezcla, usa la <a href={calculadora()}>calculadora</a>.
+
+### Tu rutina
+
+| Cuándo | Qué miras |
+| --- | --- |
+| Cada día | Nivel del depósito, hojas y si los dos baldes drenan parecido |
+| Cada pocos días | Volumen, EC y pH de lo que entra y lo que sale |
+| Cada semana | Goteros, filtro y purga de la línea |
+| Si cambia el clima | Riegos al día: más con calor, menos con días nublados |
+
+<Aviso>**Un depósito vacío quema la bomba y seca la planta.** Con pepinos grandes y calor, 40 L pueden durar solo dos o tres días. Mira el nivel a diario y sigue las normas de electricidad de <a href={leccion('circuito')}>Construye un circuito con bomba</a>.</Aviso>
+
+### Cuando termina el cultivo
+
+Usa **perlita nueva** para el siguiente. La usada guarda raíces viejas y puede llevar enfermedades. Hay productores que la usan dos años, pero la Universidad de Florida advierte del riesgo si no se esteriliza.
+
+Lava y desinfecta el balde, la malla y los goteros antes de volver a plantar.
