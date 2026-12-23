@@ -9,10 +9,11 @@
   import bloqueos from './experimentos/Bloqueos.svelte';
   import luz from './experimentos/Luz.svelte';
   import diag from './experimentos/Diagnostico.svelte';
+  import plagas from './experimentos/Plagas.svelte';
   import control from './experimentos/Control.svelte';
   import montaje from './experimentos/Montaje.svelte';
   import circuito from './experimentos/Circuito.svelte';
-  const todos = { sistemas, nutrientes, ph, ec, agua, etiqueta, recetas, bloqueos, luz, diag, control, montaje, circuito };
+  const todos = { sistemas, nutrientes, ph, ec, agua, etiqueta, recetas, bloqueos, luz, diag, plagas, control, montaje, circuito };
   let { nombre } = $props();
   const Uno = $derived(todos[nombre]);
 </script>

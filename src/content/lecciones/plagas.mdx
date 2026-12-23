@@ -1,0 +1,133 @@
+---
+orden: 13
+titulo: "¿Plaga, enfermedad o carencia?"
+resumen: "Una hoja amarilla no dice quién fue. Aprende a buscar al culpable antes de tocar el tanque."
+minutos: 12
+experimento: plagas
+preguntas:
+  - pregunta: "¿Cuál de estas es una señal, y no un síntoma?"
+    opciones:
+      - "Hojas de abajo amarillas"
+      - "Planta mustia a mediodía"
+      - "Telaraña fina en el envés"
+    correcta: 2
+    porque: "La telaraña la deja el culpable. Lo amarillo y lo mustio son la reacción de la planta, y tienen muchas causas."
+  - pregunta: "Hay polvo blanco en las dos caras de la hoja y el aire está bastante seco. ¿Qué es lo más probable?"
+    opciones:
+      - "Oídio"
+      - "Mildiu"
+      - "Nada: sin humedad no hay hongos"
+    correcta: 0
+    porque: "El oídio no necesita que la hoja esté mojada. El mildiu sí, y su pelusa sale sobre todo por debajo."
+  - pregunta: "Quieres poner en tu invernadero una malla que no deje pasar trips. ¿Qué más debes prever?"
+    opciones:
+      - "Nada: la malla solo afecta a los insectos"
+      - "Más superficie de malla, porque frena el aire"
+      - "Una EC más alta"
+    correcta: 1
+    porque: "Cuanto más fina, menos aire pasa. Si no lo compensas, suben el calor y la humedad."
+---
+import Problemas from '../../components/Problemas.svelte';
+import { leccion, calculadora } from '../../rutas.js';
+
+### Síntoma y señal
+
+- **Síntoma:** lo que le pasa a la planta. Una hoja amarilla, un borde seco, un tallo caído.
+- **Señal:** el culpable o su rastro. Telaraña, melaza, polvo blanco, insectos.
+
+Un síntoma tiene muchas causas posibles; una señal apunta a una. Por eso, **busca la señal antes de tratar nada**.
+
+Una **plaga** es un animal. Una **enfermedad** la causa un organismo infeccioso. En una **carencia** no hay culpable vivo: a la planta le falta un nutriente.
+
+| Pista | Plaga o enfermedad | Carencia o problema de agua |
+| --- | --- | --- |
+| Reparto | Manchas sueltas, a veces en una sola planta | Parecido en los dos lados de la hoja y en varias plantas |
+| Avance | Se extiende desde un foco | Empieza por las hojas viejas o por las nuevas |
+| Envés | Insectos, pelusa o telaraña | Limpio |
+| Medidores | Pueden estar perfectos | Suele fallar el pH, la EC o la receta |
+
+Son pistas, no pruebas: una pudrición de raíz, por ejemplo, puede afectar a todas las plantas de un tanque.
+
+### Revisa una vez por semana
+
+1. **Mira el conjunto.** ¿Alguna planta se ve distinta a las demás?
+2. **Dale la vuelta a las hojas,** tres por planta: abajo, en medio y arriba. Una lupa de 10 aumentos ayuda.
+3. **Abre los brotes.** Ahí se esconden pulgones y trips.
+4. **Sacude una hoja sobre un papel blanco.** Lo que camina es un animal.
+5. **Mira la raíz y el sustrato.**
+6. **Cuenta la trampa amarilla** y anota el número. Importa si sube. Los ácaros no vuelan, así que no aparecerán.
+
+### Los ocho que más verás
+
+La selección es del curso, pensada para lechuga, tomate y pepino. Los dibujos exageran la señal: compárala con las fotos.
+
+<Problemas />
+
+### De menos a más
+
+Empieza por arriba y baja solo si no basta:
+
+1. **Aísla** la planta y lávate las manos antes de tocar otra.
+2. **Quita** las hojas más dañadas. Sácalas en una bolsa cerrada.
+3. **Lava** con agua el envés, por la mañana, para que se seque pronto. Con mildiu, no.
+4. **Corrige el ambiente:** aire, espacio, humedad y riego.
+5. **Jabón potásico** hecho para plantas, solo contra insectos blandos y ácaros.
+
+El jabón mata lo que moja y deja de actuar al secarse. Cubre bien el envés, repite según la etiqueta y no lo uses con más de 32 °C ni en plantas con sed. **El pepino puede ser sensible:** prueba en una hoja y espera 24 horas.
+
+<Aviso>**Nada de esto va en el tanque.** Jabón, aceites, vinagre o canela en el agua llegan a todas las raíces. Tampoco sirve el lavavajillas: puede dañar la hoja.</Aviso>
+
+### Cuándo retirar la planta
+
+Perder una planta duele menos que perderlas todas. Sácala si:
+
+- **La raíz está podrida** y comparte agua con otras. Es difícil de frenar una vez que empieza.
+- **Sospechas de un virus:** mosaico, anillos u hojas muy deformadas que no explica nada más. No tiene cura, y a simple vista no se puede confirmar.
+- **El problema vuelve** después de dos o tres intentos bien hechos.
+
+Limpia y desinfecta después el tanque, las cestas y las tijeras.
+
+### Si cultivas en balcón o patio
+
+Entran más insectos, pero también quienes se los comen: mariquitas, crisopas y arañas. No rocíes por si acaso. Revisa más a menudo, separa las macetas de plantas enfermas y evita que la lluvia o el riego mojen las hojas por la tarde.
+
+### En un invernadero cerrado
+
+Un invernadero deja fuera muchos insectos, pero los que entran se quedan sin enemigos. Su otro riesgo es el **aire húmedo**.
+
+**La malla se elige por el insecto más pequeño.** La mosquitera de ventana no basta:
+
+| Para frenar | Abertura aproximada | Aire que puede quitar |
+| --- | --- | --- |
+| Pulgón | 0.35 a 0.43 mm | Alrededor del 25 % |
+| Mosca blanca | 0.24 a 0.29 mm | Alrededor del 25 % |
+| Trips | 0.2 mm | Alrededor del 45 % |
+
+Las pérdidas de aire cambian mucho entre productos y pueden ser mayores si ventilas solo con ventanas. Compénsalo con **más superficie de malla**, consulta los datos del fabricante y límpiala, porque el polvo la tapa.
+
+**Saca la humedad antes de la noche.** Al enfriarse el aire, el agua se condensa en el techo y gotea sobre las hojas.
+
+- Riega temprano, sin mojar el follaje.
+- Al atardecer, ventila mientras el aire de dentro sigue templado.
+- Deja un ventilador suave moviendo el aire, para que no queden rincones fríos.
+- Pon un medidor de humedad a la altura de las plantas. El mildiu se asocia a más del 90 %; mantenerla de día por debajo del 70 % suele ayudar a frenarlo.
+
+**Secar el aire no basta contra el oídio.** Le gustan la sombra y las temperaturas suaves, de 16 a 27 °C. Contra él cuentan más la luz, el espacio y una variedad resistente.
+
+**Controla la entrada.** Deja las plantas nuevas aparte y revísalas antes de juntarlas: las guías van desde unos días hasta cuatro semanas. Nosotros proponemos dos. También es propuesta del curso una doble puerta, con una cerrada antes de abrir la otra. La araña roja puede entrar en tu ropa: visita las plantas enfermas al final.
+
+El riesgo depende de tu clima. En un lugar húmedo, vigila antes el mildiu; en uno cálido y seco, la araña roja. Decide con lo que marquen tus medidores.
+
+### Si compras un producto en Perú
+
+Comprueba tres cosas:
+
+1. **Registro vigente** en <a href="https://www.gob.pe/institucion/senasa/campa%C3%B1as/118609-normativa-registros-y-fiscalizacion-posregistro-de-plaguicidas-agricolas">SIGIA, el portal de SENASA</a>.
+2. **Tu cultivo en la etiqueta.** Que sirva para rosas no lo hace apto para lechuga.
+3. **El período de carencia:** los días entre la última aplicación y la cosecha. No tiene que ver con las carencias de la planta.
+
+No pudimos confirmar qué jabones potásicos tienen registro en Perú: búscalo antes de comprar. El curso no da dosis; manda la etiqueta.
+
+### Si no encuentras ninguna señal
+
+Vuelve a los medidores. Repasa <a href={leccion('bloqueos')}>¿Falta, sobra o no entra?</a> y, si la receta se queda corta, abre la <a href={calculadora()}>calculadora</a>.
