@@ -1,0 +1,51 @@
+---
+orden: 10
+titulo: "Automatiza con cabeza"
+resumen: "Aquí juegas en casa: sensores, un lazo de control y alarmas. La parte difícil no es el código, es el retardo."
+minutos: 12
+experimento: control
+mision: vacaciones
+preguntas:
+  - pregunta: "Tu dosificador alterna ácido y base todo el día. ¿Qué cambias?"
+    opciones:
+      - "Banda más ancha y dosis menor"
+      - "Medir más rápido"
+      - "Ácido más concentrado"
+    correcta: 0
+    porque: "Está oscilando. Banda muerta y dosis pequeñas lo calman."
+  - pregunta: "La sonda marca pH 11 de repente. ¿Qué debe hacer el programa?"
+    opciones:
+      - "Dosificar el máximo de ácido"
+      - "Avisar y no dosificar"
+      - "Vaciar el tanque"
+    correcta: 1
+    porque: "Un salto así casi siempre es un sensor roto o fuera del agua."
+---
+
+### El lazo
+
+El tanque responde tarde: la dosis debe mezclarse y el CO₂ debe escapar. Si tu programa mide y dosifica sin esperar, se pasa. Lo resuelven tres cosas: **dosis pequeñas, tiempo de espera y banda muerta**.
+
+```text
+cada INTERVALO:
+  ph = mediana(5 lecturas)
+  si ph no es plausible (3..10) o cambió > 1: alarma, no dosificar
+  si dosis_hoy >= MAXIMO: alarma, no dosificar
+  si ph > OBJETIVO + BANDA: dosificar(acido, DOSIS)
+  si ph < OBJETIVO - BANDA: alarma   # mejor avisar que añadir base
+```
+
+### Por dónde empezar
+
+1. **Registrar:** un ESP32 con temperatura del agua (DS18B20) y nivel. Barato y fiable.
+2. **Avisar:** bomba parada, agua caliente, nivel bajo.
+3. **Medir pH y EC en continuo:** las sondas derivan. Calíbralas y compáralas con un medidor de mano.
+4. **Actuar:** primero luz y relleno; la dosificación de ácido, al final.
+
+### Diseña para el fallo
+
+- Llena la jeringa o botella de ácido con una cantidad que **no pueda matar el tanque** aunque se vacíe entera.
+- Limita el tiempo de cada bomba por hardware o con un watchdog.
+- Las sondas de pH y EC se interfieren en la misma agua: usa módulos aislados o enciéndelas por turnos.
+
+<Aviso>**Agua y electricidad.** Conecta todo a un enchufe con diferencial, deja los cables con un bucle por debajo del enchufe para que goteen, y mantén regletas y fuentes por encima del nivel del agua.</Aviso>

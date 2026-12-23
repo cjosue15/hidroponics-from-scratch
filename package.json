@@ -5,12 +5,16 @@
   "type": "module",
   "description": "Curso interactivo de hidroponía con laboratorio virtual",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview --port 4174",
     "test": "node --test test/*.test.js"
   },
-  "devDependencies": {
-    "vite": "^8.4.5"
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/svelte": "^9.1.7",
+    "astro": "^7.5.3",
+    "svelte": "^5.63.0"
   }
 }
