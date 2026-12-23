@@ -36,3 +36,9 @@ test('A y B llegan al nitrógeno de la receta, y sin nitrógeno no hay dosis', (
 test('la EC estimada es creíble', () => {
   cerca(ecDe(objetivo('lechuga', 'hojas')), 1.2, .15); cerca(ecDe(objetivo('pepino', 'planta')), 2, .15);
 });
+
+test('la receta suave de pepino se puede preparar con las cinco sales', () => {
+  const meta = objetivo('pepino', 'suave'), { ppm } = conSales(meta);
+  for (const n in meta) assert.ok(Math.abs(ppm[n] - meta[n]) < 1, `${n}: ${ppm[n]} y la receta pide ${meta[n]}`);
+  assert.ok(ecDe(ppm) < ecDe(objetivo('pepino', 'planta')));
+});

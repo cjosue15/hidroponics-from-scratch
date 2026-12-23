@@ -1,4 +1,5 @@
 <script>
+  import { onMount } from 'svelte';
   import { RECETAS, SALES, NUTRIENTES, objetivo, deEtiqueta, conSales, conAB, sumar, ecDe, estado } from '../nutricion.js';
   import Grupo from './Grupo.svelte';
   import Numero from './Numero.svelte';
@@ -12,6 +13,8 @@
 
   const receta = $derived(RECETAS[cultivo]), meta = $derived(objetivo(cultivo, etapa, plantula)), L = $derived(Math.max(0, litros || 0));
   const elegir = c => { cultivo = c; etapa = Object.keys(RECETAS[c].etapas)[0]; };
+  // Las fichas de cultivo enlazan con ?cultivo=
+  onMount(() => { const c = new URLSearchParams(location.search).get('cultivo'); if (c && Object.hasOwn(RECETAS, c)) elegir(c); });
   const r = $derived(modo === 'ab' ? conAB(meta, deEtiqueta(a, forma === 'oxido'), deEtiqueta(b, forma === 'oxido'), agua) : conSales(meta, agua));
   const total = $derived(sumar(r.ppm, agua));
   const ec = $derived(ecDe(r.ppm) + Math.max(0, agua.ec || 0));

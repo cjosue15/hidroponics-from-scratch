@@ -15,8 +15,9 @@ export const RECETAS = {
       fruto: { nombre: 'Desde el 5.º racimo, clima cálido', ppm: { N: 150, P: 50, K: 200, Ca: 150, Mg: 50 } },
       carga: { nombre: 'Receta alta para tomate', ppm: { N: 200, P: 50, K: 360, Ca: 185, Mg: 45 } },
     } },
-  pepino: { nombre: 'Pepino', fuente: 'Universidad de Arizona; da una sola receta, sin etapas',
-    etapas: { planta: { nombre: 'Planta establecida', ppm: { N: 230, P: 40, K: 315, Ca: 175, Mg: 42 } } } },
+  pepino: { nombre: 'Pepino', fuente: 'Universidad de Arizona; la suave, Universidad de Alaska',
+    etapas: { planta: { nombre: 'Planta establecida', ppm: { N: 230, P: 40, K: 315, Ca: 175, Mg: 42 } },
+      suave: { nombre: 'Planta joven, receta más suave', ppm: { N: 168, P: 36, K: 200, Ca: 148, Mg: 25 } } } },
 };
 export const objetivo = (cultivo, etapa, plantula = false) =>
   Object.fromEntries(Object.entries(RECETAS[cultivo].etapas[etapa].ppm).map(([k, v]) => [k, plantula ? v / 2 : v]));
