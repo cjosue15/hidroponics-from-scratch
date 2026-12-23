@@ -35,7 +35,7 @@ export default {
         if (tone) k[mob ? 'old' : 'young'] = tone;
         if (sy === 'K' || sy === 'Ca') k.edge = '#96582a';
       }
-      el.querySelector('#nu-o').innerHTML = `<svg viewBox="0 0 240 190" role="img" aria-label="Planta con falta de ${name}"><rect width="240" height="190" rx="12" fill="#cfe8ec"/><path d="M88 158h64l-9 26h-46z" fill="#20352c"/>${D.plant('albahaca', 120, 160, .95, k, 104)}</svg>
+      el.querySelector('#nu-o').innerHTML = `<svg viewBox="0 0 240 190" role="img" aria-label="Planta con falta de ${name}"><rect width="240" height="190" fill="var(--air)"/><path d="M88 158h64l-9 26h-46z" fill="var(--pot)"/>${D.plant('albahaca', 120, 160, .95, k, 104)}</svg>
         <div><p class="big">${sy}</p><p><b>${name}.</b> ${job}</p><p><b>Si falta:</b> ${sign}</p><p class="mut">${mob ? 'Móvil: mira las hojas viejas, las de abajo.' : 'Poco móvil: mira las hojas nuevas, las de arriba.'}</p></div>`;
     });
   },
@@ -57,7 +57,7 @@ export default {
     let L = 10, salt = 14;
     el.innerHTML = `<h3>Juega con la concentración</h3><div class="cols"><div><p class="big"><span id="ec-n"></span></p><p class="mut">mS/cm</p><p id="ec-t" aria-live="polite"></p></div><div><p id="ec-l" class="mut"></p>
       <div class="row"><button type="button" data-a="evap">Evaporar 1 L</button><button type="button" data-a="agua">Añadir 1 L de agua</button><button type="button" data-a="nut">Añadir 5 mL de A y B</button><button type="button" data-a="cero">Reiniciar</button></div></div></div>
-      <h3 style="margin-top:1.4em">Conversor de ppm</h3><div class="cols"><label for="w-ppm">EC en mS/cm<input type="number" id="w-ppm" min="0" max="10" step="0.1" value="1.4"></label><dl id="ppm-o" style="align-self:end"></dl></div>`;
+      <h3 class="sub">Conversor de ppm</h3><div class="cols"><label for="w-ppm">EC en mS/cm<input type="number" id="w-ppm" min="0" max="10" step="0.1" value="1.4"></label><dl id="ppm-o" style="align-self:end"></dl></div>`;
     const draw = msg => {
       const e = salt / L;
       el.querySelector('#ec-n').textContent = e.toFixed(2);
@@ -89,7 +89,7 @@ export default {
       svg.innerHTML = `<rect class="ok-band" x="${L}" y="${Y(6.3)}" width="${w - L - R}" height="${Y(5.5) - Y(6.3)}"/>` + [3, 4, 5, 6, 7, 8].map(v => `<path class="gr" d="M${L} ${Y(v)}H${w - R}"/><text class="ax" x="${L - 7}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('')
         + [0, 2, 4, 6].map(v => `<text class="ax" x="${X(v)}" y="${h - 22}" text-anchor="middle">${v}</text>`).join('') + `<text class="ax" x="${w - R}" y="${h - 4}" text-anchor="end">meq/L de ácido</text>`
         + Object.keys(S.WATERS).map(k => `<path class="ln" d="${path(k)}" style="${k === sel ? 'stroke-width:3.5' : 'stroke:var(--mut);opacity:.4'}"/>`).join('')
-        + `<circle cx="${X(a)}" cy="${Y(Math.max(3, p))}" r="7" fill="var(--hot)" stroke="var(--panel)" stroke-width="2"/>`;
+        + `<circle cx="${X(a)}" cy="${Y(Math.max(3, p))}" r="7" fill="var(--leaf)" stroke="var(--card)" stroke-width="2"/>`;
       el.querySelector('#w-ac-v').textContent = a.toFixed(1);
       el.querySelector('#ag-t').innerHTML = `<b>${S.WATERS[sel].name}</b> (${Math.round(S.WATERS[sel].alk * 50)} mg/L de CaCO₃): pH ${p.toFixed(1)}. En un tanque de 20 L serían ${Math.round(a * 20)} mL de ácido 1 N.`;
     };
@@ -99,7 +99,7 @@ export default {
 
   luz(el) {
     el.innerHTML = `<h3>Calcula la luz diaria</h3><div class="cols"><div>${range('w-pp', 'PPFD (µmol/m²/s)', 50, 800, 10, 250)}${range('w-ho', 'Horas al día', 6, 20, 1, 16)}</div><div><p class="big" id="lu-n"></p><p class="mut">mol/m²/día de DLI</p></div></div><div id="lu-b"></div>
-      <h3 style="margin-top:1.2em">Oxígeno que cabe en el agua</h3>${range('w-te', 'Temperatura del agua (°C)', 10, 34, 1, 22)}<p id="lu-o" aria-live="polite"></p><small>Rangos de DLI: el de lechuga está publicado; los demás son orientativos. Oxígeno a nivel del mar.</small>`;
+      <h3 class="sub">Oxígeno que cabe en el agua</h3>${range('w-te', 'Temperatura del agua (°C)', 10, 34, 1, 22)}<p id="lu-o" aria-live="polite"></p><small>Rangos de DLI: el de lechuga está publicado; los demás son orientativos. Oxígeno a nivel del mar.</small>`;
     live(el, () => {
       const v = i => +el.querySelector(i).value, d = S.dliOf(v('#w-pp'), v('#w-ho')), t = v('#w-te'), o = S.doSat(t);
       for (const [i, x] of [['#w-pp', v('#w-pp')], ['#w-ho', v('#w-ho')], ['#w-te', t]]) el.querySelector(i + '-v').textContent = x;
@@ -122,7 +122,7 @@ export default {
     let i = 0;
     const draw = () => {
       const [txt, ids, ok, opts, why] = cases[i];
-      el.innerHTML = `<h3>Caso ${i + 1} de ${cases.length}: ¿cuál es la causa?</h3><div class="case"><svg viewBox="0 0 240 190" role="img" aria-label="Planta enferma"><rect width="240" height="190" rx="12" fill="#cfe8ec"/><path d="M88 158h64l-9 26h-46z" fill="#20352c"/>${D.plant('albahaca', 120, 160, .95, D.look(ids, 1), 104)}</svg><div><p><b>${txt}</b></p><div class="opt">${opts.map((o, j) => `<button type="button" data-j="${j}">${o}</button>`).join('')}</div><p class="fb" aria-live="polite"></p><button type="button" class="go" data-next hidden>${i < cases.length - 1 ? 'Siguiente caso' : 'Volver al primero'}</button></div></div>`;
+      el.innerHTML = `<h3>Caso ${i + 1} de ${cases.length}: ¿cuál es la causa?</h3><div class="case"><svg viewBox="0 0 240 190" role="img" aria-label="Planta enferma"><rect width="240" height="190" fill="var(--air)"/><path d="M88 158h64l-9 26h-46z" fill="var(--pot)"/>${D.plant('albahaca', 120, 160, .95, D.look(ids, 1), 104)}</svg><div><p><b>${txt}</b></p><div class="opt">${opts.map((o, j) => `<button type="button" data-j="${j}">${o}</button>`).join('')}</div><p class="fb" aria-live="polite"></p><button type="button" class="go" data-next hidden>${i < cases.length - 1 ? 'Siguiente caso' : 'Volver al primero'}</button></div></div>`;
       el.onclick = e => {
         const b = e.target;
         if ('next' in b.dataset) { i = (i + 1) % cases.length; return draw(); }
@@ -150,7 +150,7 @@ export default {
   },
 
   montaje(el, store) {
-    el.innerHTML = `<h3>Lista de materiales</h3><div id="mo"></div><h3 style="margin-top:1.4em">¿Cuánto fertilizante pongo?</h3><div class="cols">
+    el.innerHTML = `<h3>Lista de materiales</h3><div id="mo" class="checks"></div><h3 class="sub">¿Cuánto fertilizante pongo?</h3><div class="cols">
       <label for="w-vo">Litros del tanque<input type="number" id="w-vo" min="1" max="1000" value="20"></label><label for="w-ob">EC objetivo<input type="number" id="w-ob" min="0.2" max="5" step="0.1" value="1.4"></label>
       <label for="w-ag">EC de tu agua<input type="number" id="w-ag" min="0" max="3" step="0.1" value="0.2"></label><label for="w-et">EC que sube tu abono con 1 mL/L de A y 1 mL/L de B<input type="number" id="w-et" min="0.05" max="3" step="0.05" value="0.4"></label></div><p id="mo-t" aria-live="polite" style="margin-top:14px"></p>`;
     const box = el.querySelector('#mo');
