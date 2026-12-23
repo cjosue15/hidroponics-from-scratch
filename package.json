@@ -1,0 +1,16 @@
+{
+  "name": "hidroponia-desde-cero",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Curso interactivo de hidroponía con laboratorio virtual",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  }
+}
