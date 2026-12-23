@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Experimento from '../components/Experimento.svelte';
+import { leccion } from '../rutas.js';
+---
+<Base titulo="Calculadora de nutrientes" seccion="calculadora">
+<div class="les">
+  <header class="lh"><h1>Calculadora de nutrientes</h1><p>Elige cultivo, litros y fertilizante. Te dice cuánto poner y qué recibe la planta de cada nutriente.</p></header>
+  <Experimento client:load nombre="recetas" />
+  <p>¿No sabes de dónde salen los números? Empieza por <a href={leccion('etiqueta')}>De la etiqueta a las ppm</a> y sigue con <a href={leccion('recetas')}>Recetas por cultivo y etapa</a>.</p>
+</div>
+</Base>
