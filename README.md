@@ -1,23 +1,32 @@
 # Hidroponía desde cero
 
-Curso interactivo con laboratorio virtual. Hecho con Vite y JavaScript, sin framework.
+Curso interactivo con laboratorio virtual. Páginas estáticas con Astro, lecciones en MDX y partes interactivas en Svelte.
 
-- **Instalar:** `npm install`
-- **Desarrollar:** `npm run dev` y abre http://localhost:4173
-- **Compilar:** `npm run build` genera `dist/`; `npm run preview` la sirve
-- **Probar el modelo:** `npm test`
-- **Publicar:** es un sitio estático; sube `dist/` a GitHub Pages, Netlify, Cloudflare Pages o similar
+- **Instalar:** `pnpm install`
+- **Desarrollar:** `pnpm dev` y abre http://localhost:4173
+- **Compilar:** `pnpm build` genera `dist/`; `pnpm preview` la sirve
+- **Probar el modelo:** `pnpm test`
+- **Publicar:** es un sitio estático; sube `dist/` a GitHub Pages, Netlify, Cloudflare Pages o similar. Si va en una subcarpeta, compila con `BASE_PATH=/mi-repo pnpm build`
 
 | Archivo | Contenido |
 |---|---|
+| `src/content/lecciones/*.mdx` | Texto, datos y cuestionario de cada lección |
+| `src/content.config.js` | Campos obligatorios de una lección; si falta uno, la compilación avisa |
+| `src/datos.js` | Minerales, sistemas, materiales y fuentes |
+| `src/components/experimentos/` | Experimento de cada lección |
+| `src/components/Laboratorio.svelte` | Laboratorio |
+| `src/pages/` | Rutas del sitio |
+| `src/progreso.svelte.js` | Progreso guardado en el navegador |
 | `src/sim.js` | Motor de simulación, sin DOM. Se puede usar desde Node |
 | `src/misiones.js` | Misiones: situación inicial, objetivo y pista |
-| `src/curso.js` | Texto de las lecciones, cuestionarios y fuentes |
-| `src/widgets.js` | Experimento de cada lección |
 | `src/circuito.js` | Hidráulica del circuito con bomba, sin DOM |
-| `src/taller.js` | Taller interactivo del circuito |
-| `src/dibujo.js` | Planta, tanque, esquemas y gráficas en SVG |
-| `src/app.js` | Navegación, progreso y laboratorio |
+| `src/dibujo.js`, `src/taller.js` | Planta, tanque, esquemas, gráficas y circuito en SVG |
+
+## Añade una lección
+
+Crea `src/content/lecciones/mi-leccion.mdx` copiando la cabecera de otra. El nombre del archivo es su dirección y su clave de progreso: no lo cambies después. `orden` decide su posición, y `correcta` cuenta desde 0.
+
+Además de Markdown puedes usar `<Aviso>texto</Aviso>` y `<Pasos><Paso titulo="…">texto</Paso></Pasos>`, con cada `Paso` en su propia línea.
 
 ## Escribe tu propio controlador
 
