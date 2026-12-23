@@ -1,0 +1,74 @@
+---
+orden: 7
+titulo: "De la etiqueta a las ppm"
+resumen: "Tres números en un bote y una multiplicación. Con eso sabes qué estás dando de comer, algo que la EC no te dice."
+minutos: 12
+experimento: etiqueta
+preguntas:
+  - pregunta: "Pones 2 g/L de un fertilizante con 10 % de nitrógeno. ¿Cuántas ppm de N hay?"
+    opciones:
+      - "20"
+      - "200"
+      - "2000"
+    correcta: 1
+    porque: "10 % × 10 × 2 g/L = 200 ppm."
+  - pregunta: "Una etiqueta dice 0-0-50. ¿Cuánto potasio puro lleva?"
+    opciones:
+      - "50 %"
+      - "41.5 %"
+      - "22 %"
+    correcta: 1
+    porque: "El 50 es K₂O. Multiplica por 0.83: 41.5 % de K."
+  - pregunta: "Quieres 120 ppm de N con un fertilizante de 15 % de N. ¿Cuánto pones?"
+    opciones:
+      - "0.8 g/L"
+      - "1.8 g/L"
+      - "8 g/L"
+    correcta: 0
+    porque: "120 ÷ (15 × 10) = 0.8 g/L."
+---
+
+### Qué es una ppm
+
+Una parte por millón es **un miligramo en un litro** de agua. Nada más. Si una receta pide 150 ppm de nitrógeno, quiere 150 mg de nitrógeno en cada litro.
+
+No la confundas con las ppm del medidor. Esas son la EC multiplicada por 500 o por 700, y juntan todas las sales. Las de esta lección son **de un solo nutriente**, y ningún medidor barato las mide: se calculan.
+
+### Los tres números
+
+Un «15-5-20» es el porcentaje en peso de nitrógeno, fósforo y potasio, siempre en ese orden. Pero hay una trampa heredada: el segundo número no es P, sino **P₂O₅**, y el tercero no es K, sino **K₂O**. Parte de ese peso es oxígeno.
+
+| En la etiqueta | Multiplica por | Obtienes |
+| --- | --- | --- |
+| N | 1 | N |
+| P₂O₅ | 0.44 | P |
+| K₂O | 0.83 | K |
+| CaO | 0.71 | Ca |
+| MgO | 0.60 | Mg |
+
+Las recetas de este curso van en N, P, K, Ca y Mg puros. Algunas etiquetas dan el calcio y el magnesio ya puros y otras como óxidos: mira si pone Ca o CaO.
+
+### La única fórmula
+
+```text
+ppm = % del elemento × 10 × gramos por litro
+g/L = ppm que quieres ÷ (% del elemento × 10)
+```
+
+El 10 sale de las unidades: 1 g son 1000 mg, y el 1 % de 1000 es 10.
+
+### Un ejemplo completo
+
+Quieres 90 ppm de calcio en 20 L. Tienes nitrato de calcio, 15.5-0-0 con 19 % de Ca.
+
+```text
+gramos por litro = 90 ÷ (19 × 10)      = 0.47 g/L
+para 20 L        = 0.47 × 20           = 9.5 g
+de regalo trae   = 15.5 × 10 × 0.47    = 73 ppm de nitrógeno
+```
+
+La última línea es la que se olvida. Casi todas las sales traen dos nutrientes, así que **cada vez que añades uno, mueves otro**. Por eso se empieza por el que tiene una sola fuente, normalmente el calcio, y se descuenta lo que ya vino con él.
+
+### Si tu fertilizante es líquido
+
+El porcentaje suele ser en peso, y tú mides en mililitros. Divide el peso neto del bote entre su volumen y tendrás la densidad. Con 1.2 kg/L, 1 mL pesa 1.2 g.

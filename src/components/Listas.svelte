@@ -12,7 +12,7 @@
   const sig = $derived(lecciones.find(l => !aprobada(l)));
 </script>
 
-<section class="band" id="lista"><div class="in split"><div class="side"><svelte:element this={principal ? 'h1' : 'h2'}>Lecciones</svelte:element><p class="mut">{hechas} de {lecciones.length} completadas</p><p class="mut">Algo más de dos horas de lectura y práctica en total</p></div>
+<section class="band" id="lista"><div class="in split"><div class="side"><svelte:element this={principal ? 'h1' : 'h2'}>Lecciones</svelte:element><p class="mut">{hechas} de {lecciones.length} completadas</p><p class="mut">Unas tres horas de lectura y práctica en total</p></div>
   <ol class="list">{#each lecciones as l, i (l.id)}<li class={{ done: aprobada(l), next: l === sig }}><a href={leccion(l.id)}><span class="no">{i + 1}</span><span><b>{l.titulo}</b><span class="lead">{l.resumen}</span></span>{#if aprobada(l)}<span class="st ok">{@html ic('check')}Hecha</span>{:else}<span class="st">{l.minutos} min</span>{/if}</a></li>{/each}</ol></div></section>
 <section class="band"><div class="in split"><div class="side"><h2>Misiones del laboratorio</h2><p class="mut">{superadas} de {Misiones.list.length} superadas</p></div>
   <ul class="cards">{#each Misiones.list as m (m.id)}<li><a href={laboratorio(m.id)}><b>{m.title}</b><span class="lead">{m.goal.replace(/\.$/, '')}</span>{#if progreso.done[m.id]}<span class="st ok">{@html ic('check')}Superada</span>{:else}<span class="st">Practicar{@html ic('next')}</span>{/if}</a></li>{/each}</ul></div></section>

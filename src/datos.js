@@ -65,4 +65,10 @@ export const FUENTES = [
   ['Oregon State University: técnica NFT', 'https://extension.oregonstate.edu/catalog/pub/em9457', 'Pendiente mínima de los canales'],
   ['Virginia Tech: sistemas NFT', 'https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-463/spes-463.html', 'Canales y tubo colector'],
   ['Wikipedia: Nutrient film technique', 'https://en.wikipedia.org/wiki/Nutrient_film_technique', 'Caudal por canal'],
+  ['Penn State: programas y recetas de solución nutritiva', 'https://extension.psu.edu/hydroponics-systems-nutrient-solution-programs-and-recipes', 'Receta de hojas y grados de las sales'],
+  ['Penn State: calcular una receta paso a paso', 'https://extension.psu.edu/hydroponics-systems-using-the-two-basic-equations-to-calculate-a-nutrient-solution-recipe', 'Método de la calculadora'],
+  ['University of Florida: solución nutritiva para tomate', 'https://ask.ifas.ufl.edu/publication/CV216', 'Receta de tomate por etapas'],
+  ['University of Florida: fertilización de hortalizas de invernadero', 'https://ask.ifas.ufl.edu/publication/CV265', 'Carencias y competencia entre nutrientes'],
+  ['University of Arizona: nutrición de cultivos en invernadero', 'https://www.ceac.arizona.edu/sites/default/files/Ch10.pdf', 'Recetas de tomate y pepino'],
+  ['Greenhouse Grower: pepino hidropónico', 'https://www.greenhousegrower.com/production/everything-you-need-to-know-about-hydroponic-cucumber-production/', 'EC y potasio del pepino'],
 ];
