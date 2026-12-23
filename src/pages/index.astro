@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Continuar from '../components/Continuar.svelte';
+import Listas from '../components/Listas.svelte';
+import D from '../dibujo.js';
+import { resumen } from '../lecciones.js';
+import { ruta, laboratorio } from '../rutas.js';
+---
+<Base>
+  <!-- Los enlaces de la primera versión eran del tipo /#ph -->
+  <script is:inline slot="head" define:vars={{ base: ruta(), ids: resumen.map(l => l.id) }}>
+    const h = location.hash.slice(1);
+    if (ids.includes(h)) location.replace(`${base}lecciones/${h}/`);
+    else if (h === 'lecciones' || h === 'laboratorio') location.replace(`${base}${h}/`);
+  </script>
+  <section class="hero"><Fragment set:html={D.hero()} /><div class="in"><h1>Aprende a cultivar en agua sin mojarte las manos</h1><p>Doce lecciones cortas y un tanque virtual donde puedes equivocarte gratis: mide, dosifica, avanza el tiempo y mira qué le pasa a la planta.</p><div class="row"><Continuar client:load lecciones={resumen} /><a class="btn" href={laboratorio()}>Abrir el laboratorio</a></div></div></section>
+  <Listas client:load lecciones={resumen} />
+</Base>

@@ -1,0 +1,16 @@
+<script>
+  import sistemas from './experimentos/Sistemas.svelte';
+  import nutrientes from './experimentos/Nutrientes.svelte';
+  import ph from './experimentos/Ph.svelte';
+  import ec from './experimentos/Ec.svelte';
+  import agua from './experimentos/Agua.svelte';
+  import luz from './experimentos/Luz.svelte';
+  import diag from './experimentos/Diagnostico.svelte';
+  import control from './experimentos/Control.svelte';
+  import montaje from './experimentos/Montaje.svelte';
+  import circuito from './experimentos/Circuito.svelte';
+  const todos = { sistemas, nutrientes, ph, ec, agua, luz, diag, control, montaje, circuito };
+  let { nombre } = $props();
+  const Uno = $derived(todos[nombre]);
+</script>
+<div class="wid"><Uno /></div>

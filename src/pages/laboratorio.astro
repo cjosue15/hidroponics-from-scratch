@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro';
+import Laboratorio from '../components/Laboratorio.svelte';
+---
+<Base titulo="Laboratorio" seccion="laboratorio"><Laboratorio client:only="svelte"><p slot="fallback" class="in band">Cargando el laboratorio</p></Laboratorio></Base>

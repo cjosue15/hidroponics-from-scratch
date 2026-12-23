@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Aviso from '../../components/Aviso.astro';
+import Pasos from '../../components/Pasos.astro';
+import Paso from '../../components/Paso.astro';
+import Cuestionario from '../../components/Cuestionario.svelte';
+import Experimento from '../../components/Experimento.svelte';
+import Regla from '../../components/Regla.svelte';
+import Misiones from '../../misiones.js';
+import ic from '../../iconos.js';
+import { lecciones, resumen } from '../../lecciones.js';
+import { ruta, leccion, laboratorio } from '../../rutas.js';
+
+export function getStaticPaths() {
+  return lecciones.map((l, i) => ({ params: { id: l.id }, props: { l, i } }));
+}
+const { l, i } = Astro.props, d = l.data;
+const { Content } = await render(l);
+const prev = resumen[i - 1], next = resumen[i + 1], mision = Misiones.list.find(m => m.id === d.mision);
+---
+<Base titulo={d.titulo} seccion={l.id === 'circuito' ? 'circuito' : 'lecciones'}>
+<div class="les">
+  <header class="lh"><div class="where"><span>Lección {i + 1} de {lecciones.length}</span><Regla client:load lecciones={resumen} actual={i} /><span>{d.minutos} min</span></div><h1>{d.titulo}</h1><p>{d.resumen}</p></header>
+  {d.experimento && <Experimento client:load nombre={d.experimento} />}
+  <article class="prose"><Content components={{ Aviso, Pasos, Paso }} /></article>
+  {mision && <div class="wid mision"><div><h3>Practícalo: {mision.title}</h3><p>{mision.brief}</p></div><a class="btn go" href={laboratorio(mision.id)}>Abrir esta misión</a></div>}
+  <Cuestionario client:load id={l.id} preguntas={d.preguntas} />
+  <nav class="pn" aria-label="Lecciones">{prev ? <a class="btn" href={leccion(prev.id)}><Fragment set:html={ic('prev')} />{prev.titulo}</a> : <span></span>}{next ? <a class="btn go" href={leccion(next.id)}>{next.titulo}<Fragment set:html={ic('next')} /></a> : <a class="btn go" href={ruta('lecciones/')}>Ver todas las lecciones</a>}</nav>
+</div>
+</Base>

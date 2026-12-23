@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro';
+import Listas from '../../components/Listas.svelte';
+import { resumen } from '../../lecciones.js';
+---
+<Base titulo="Lecciones" seccion="lecciones"><Listas client:load lecciones={resumen} principal /></Base>
