@@ -117,4 +117,13 @@ export const FUENTES = [
   ['Alabama Extension: ambiente del invernadero', 'https://www.aces.edu/blog/topics/crop-production/controlling-the-greenhouse-environment-for-vegetable-crops/', 'Renovación del aire, altura y enfriamiento con agua'],
   ['INIA Chile: invernaderos en hidroponía', 'https://www.portalfruticola.com/noticias/2022/05/25/invernaderos-en-hidroponia-funcionalidad-y-diseno/', 'Aberturas con y sin malla, altura y duración del plástico'],
   ['Wikipedia: clima de Lima', 'https://en.wikipedia.org/wiki/Lima', 'Promedios del aeropuerto; no pudimos contrastarlos con SENAMHI'],
+  ['DIGESA: cómo limpiar y desinfectar frutas y verduras', 'https://www.digesa.minsa.gob.pe/Boletines/agua/DESINFECTAR_VERDURAS_FRUTAS_2026.pdf', 'Dosis de lejía, tiempo y enjuague'],
+  ['FAO: manual de poscosecha, cosecha', 'https://www.fao.org/4/y4893s/y4893s04.htm', 'Hora de corte y madurez'],
+  ['FAO: manual de poscosecha, almacenamiento', 'https://www.fao.org/4/y4893s/y4893s06.htm', 'Temperatura, días, daño por frío y etileno'],
+  ['Rutgers: manejo de la lechuga cosechada', 'https://extension.rutgers.edu/fs1268', 'Enfriar en la primera hora y días en frío'],
+  ['University of Maine: guardar verduras frescas', 'https://extension.umaine.edu/publications/4135e/', 'Daño por frío en tomate y pepino'],
+  ['CropKing: guardar lo cosechado', 'https://cropking.com/blog/post-harvest-storage-tips', 'Lechuga con raíz y sin ella; es un vendedor de equipos'],
+  ['Colorado State University: manejo de productos frescos', 'https://extension.colostate.edu/resource/guide-to-handling-fresh-produce/', 'Lavar justo antes de usar, bolsas con agujeros y no usar lejía'],
+  ['CDC: prevenir intoxicaciones por alimentos', 'https://www.cdc.gov/food-safety/prevention/index.html', 'Temperatura de la nevera y límite de 2 horas'],
+  ['HortScience: cosechar al final del día', 'https://katalog.lib.cas.cz/KNAV/EdsRecord/edsair,edsair.doi...........5c5ee0a802004d40168502e6f12d6049', 'Duración de hojas tiernas; solo leímos el resumen'],
 ];

@@ -24,6 +24,7 @@ Curso interactivo con laboratorio virtual. Páginas estáticas con Astro, leccio
 | `src/siembra.js` | Plántulas y nivel del agua en un tubo NFT, sin DOM |
 | `src/riego.js` | Riego y drenaje del balde con sustrato, sin DOM |
 | `src/clima.js` | Calor y humedad de un invernadero ventilado, sin DOM |
+| `src/poscosecha.js` | Duración de lo cosechado según cómo se guarda, sin DOM |
 | `src/sim.js` | Motor de simulación, sin DOM. Se puede usar desde Node |
 | `src/misiones.js` | Misiones: situación inicial, objetivo y pista |
 | `src/circuito.js` | Hidráulica del circuito con bomba, sin DOM |

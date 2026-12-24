@@ -145,6 +145,8 @@ dl{margin:0;display:grid;grid-template-columns:fit-content(48%) minmax(0,1fr);ga
 @media(max-width:680px){.taller .riego .seg{display:flex}.riego .seg button{padding-inline:8px}}
 /* invernadero */
 .riego .par{margin:12px 0}.riego .par .seg{margin:4px 0 0}.riego .par>span{font-size:14px;line-height:20px;color:var(--sec)}
+/* poscosecha */
+.riego .marcas{margin-top:12px}.riego .marcas .check{padding-block:8px}.veredicto .dura{font-weight:500;font-size:28px;line-height:34px}
 /* laboratorio */
 .labs{padding-top:24px}.labs:last-child{padding-bottom:80px}
 .mis{padding-block:20px;border-bottom:1px solid var(--line)}.mis .in{display:grid;grid-template-columns:272px minmax(0,1fr);gap:16px 32px;align-items:start}

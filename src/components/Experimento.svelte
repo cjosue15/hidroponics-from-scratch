@@ -16,7 +16,8 @@
   import circuito from './experimentos/Circuito.svelte';
   import balde from './experimentos/Balde.svelte';
   import invernadero from './experimentos/Invernadero.svelte';
-  const todos = { sistemas, nutrientes, ph, ec, agua, etiqueta, recetas, bloqueos, luz, diag, plagas, control, semillero, montaje, circuito, balde, invernadero };
+  import poscosecha from './experimentos/Poscosecha.svelte';
+  const todos = { sistemas, nutrientes, ph, ec, agua, etiqueta, recetas, bloqueos, luz, diag, plagas, control, semillero, montaje, circuito, balde, invernadero, poscosecha };
   let { nombre } = $props();
   const Uno = $derived(todos[nombre]);
 </script>
