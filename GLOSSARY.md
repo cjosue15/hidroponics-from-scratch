@@ -115,3 +115,17 @@ _Avoid_: Ventilar
 **Condensación**:
 El agua del aire que se vuelve gotas al tocar una hoja o un techo más fríos.
 _Avoid_: Sudor, rocío
+
+### Poscosecha
+
+**Poscosecha**:
+Todo lo que pasa con la verdura desde que se corta hasta que se come.
+_Avoid_: Postcosecha, post cosecha
+
+**Daño por frío**:
+Manchas hundidas, mal sabor o pudrición en frutos guardados a una temperatura demasiado baja, aunque no se congelen.
+_Avoid_: Quemadura por frío, congelación
+
+**Etileno**:
+Un gas que sueltan algunos frutos al madurar y que envejece a otros vegetales guardados cerca.
+_Avoid_: Gas de maduración
